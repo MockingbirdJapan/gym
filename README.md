@@ -22,6 +22,8 @@ node tests/v54.js
 node tests/v55.js
 node tests/v56.js
 node tests/v57.js
+node tests/v58.js
+node tests/v59.js
 ```
 
 `CHROME=/path/to/chrome` uses an installed browser instead of Playwright's download. Each file serves `index.html` locally, fakes the clock (Asia/Tokyo) and the Notion proxy, and checks behaviour, not pixels. All checks must pass.
@@ -29,9 +31,23 @@ node tests/v57.js
 - `tests/v54.js` (150 checks): program integrity, the winter schedule, calibration, dead hangs, bar weights and totals, snapping and plate-stripping back-offs, week layouts, ride cards, the effort nudge, light-squat stop, rest by tier, the Notion table, the bench-e1RM fix, v5.3 warm-ups, the → S1 timer and the any-day bench test, the v5.4 week and blocks, the checkpoint, warehouse closure, Gym Nano off/preview/installed, per-set variants, the DB ceiling, milestones, the weekly review, the check-in, and T's profile.
 - `tests/v55.js` (25 checks): history baseline that skips reduced weeks, the missing-set fallback, the PR hold-off, template smoke test.
 - `tests/v57.js` (39 checks): the B2 bridge targets (weeks 7–9), Thursday / Saturday layout, the 32 kg adjustable DB, the auto-adjust rules, bench e1RM from Monday only, the target-RPE display, T's badge.
+- `tests/v59.js` (22 checks): Monday dead hang off by default, big-plate warm-ups (bench, SSB, trap bar), one-change bridge back-offs (16 Nov: 81 kg, wk 9: 87 kg), the rest card's plate change, straight barbell / ramped DB accessory sets, the DB ceiling with a ramp set, the 3-button accessory RPE.
+- `tests/v58.js` (14 checks): bridge plan weight as a minimum (last week's weight at or under its target RPE wins), the pause squat and trap bar RDL hold untouched, the lighter-than-last flag skipped when you lifted the app's suggestion, `sg` stored on logged sets.
 - `tests/v56.js` (54 checks): Monday row default, e1RM rules and the one-time repair, A3 RPE 8–9 and the effort nudge, the Thursday rebalance, rest defaults, the Notion outbox, milestone visibility.
 
 ## Changelog
+
+### v5.9 (16 Nov 2026)
+- **Fewer plate changes.** Warm-ups on every barbell (bench, SSB, trap bar, EZ, camber, Smith) use big plates only: 20 / 15 / 10 / 5 / 2.5, nearest, never above the first work set (`bigPlateSnap`). Bridge back-offs (Mon bench, Sat SSB) are one change per sleeve from the top set: take one plate off or swap one for a lighter one, closest to the plan within 1 kg per sleeve, else the plan weight (`oneChangeBackoff`). 16 Nov: top 91 (20 + 15 + 0.5) → swap 15 → 10 = 81 kg (plan ~82). Normal-week back-offs still strip plates as before.
+- **Rest card shows the plate change** from what's on the bar ("swap 15 → 10 each sleeve", "−2.5 +10 +2", "no plate change") and the stack to end up with (`barStackAfter`, `minChangeStack`: fewest plates moved).
+- **Accessory set style** (`accMode`). Dumbbells and cable stacks ramp: set 1 ~85% of the top weight (nearest step, `RAMP_PCT`), then the top weight. Barbells (EZ, camber, Smith, trap bar RDL, close-grip bench) are straight sets: one weight for every set; change set 1 and the rest follow. The weight comes from last session's heaviest set at or under its target RPE (`accTarget`); in bridge weeks the plan weight is the minimum for every set and a HOLD repeat wins. Double progression and the DB ceiling judge ramped exercises on the top sets only, so the ramp set no longer hides a ceiling hit (Monday chest row at 27.5 × 12).
+- **Accessory RPE (A3):** three buttons, 4+ / 2–3 / 0–1 reps left → RPE 6 / 7.5 / 9 (`ACC_RIR`). The button whose band holds the target is gold. Bench, squat and S2 lifts keep the full grid.
+- **Monday dead hang** optional, off by default (tap + to add).
+- Tests: v54 dead-hang checks switch the slot on; v56 first chest row and v57 −2 kg back-off updated for the ramp set and the one-swap back-off; v58 lean-away / Wed curl expectations moved to ramp / straight sets. New `tests/v59.js`.
+
+### v5.8 (16 Nov 2026)
+- **Bridge plan weights are a minimum (weeks 7–9).** The plan's `in` targets were set on 6 Nov from week-6 numbers, and week 7 beat several of them (lean-away 17.5 vs plan 11, Wed EZ curl 13 vs 11, skull crusher 12 vs 10, rear fly 17.5 vs 12.5, Thu overhead extension 45 vs 30). Each set now suggests the higher of the plan / previous set and last normal session's weight for that set, if it was logged at or under its target RPE (`bridgeFloor`). The reason line says so. Not applied to the Monday light pause squat (S2R, capped on purpose) or when a HOLD repeat is active (trap bar RDL). P1 bench / SSB unchanged.
+- **Lighter-than-last flag:** each logged set keeps the app's suggestion (`sg`). The flag is skipped when your top set reached the app's own highest suggestion. It still fires when you went lighter than told. Cause: 16 Nov, lean-away 12.5 (plan 11) flagged against 17.5 the week before.
 
 ### v5.7 (6 Nov 2026)
 - **B2 bridge, weeks 7–9 (Mon 9 – Sat 28 Nov)** — the three weeks before the Gym Nano, from the plan agreed 6 Nov (Notion: Workout Plan — V (Winter 2026)). `BRIDGE_P1` (Monday bench, Saturday SSB: TOP set at a planned total, back-offs at a % of the top you actually log, no opener single, no calibration set) and `BRIDGE` (per template and exercise: sets, reps, RPE and the first-set target `in`; no `in` = normal progression). Bench 91×3 → 94×2 → 97×1 @ ≤ 8; SSB 124×3 → 128×3 → 132×2 @ ≤ 8. Bridge back-offs land on the plan weight (no plate-strip rounding). Week 10 onward is unchanged for now.

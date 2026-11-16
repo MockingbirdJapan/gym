@@ -68,7 +68,7 @@ let URL;
   console.log('Version + bridge calendar');
   p = await page(browser, MON09, {});
   r = await p.evaluate(() => ({ v: APP_VERSION, w: [weekInfo('2026-11-09'), weekInfo('2026-11-23'), weekInfo('2026-11-30'), weekInfo('2026-11-02')].map(w => [w.w, inBridge(w)]) }));
-  ok(r.v === '5.7', 'APP_VERSION is 5.7', r.v);
+  ok(r.v >= '5.7', 'APP_VERSION is 5.7 or later', r.v);
   ok(JSON.stringify(r.w) === '[[7,true],[9,true],[10,false],[6,false]]', 'bridge = weeks 7–9 only (9 Nov – 28 Nov)', r.w);
   await p.close();
 
@@ -83,7 +83,7 @@ let URL;
     out; `);
   ok(r.kinds.join(',') === 'top3,back4,back4,back4,back4', 'bench: TOP ×3 + 4×4 back-offs, no opener single', r.kinds);
   ok(r.top === 91 && r.back === 84, 'bench plan: 91 kg top, 84 kg back-offs', [r.top, r.back]);
-  ok(r.backOver === 82 && r.backOk === 84, 'rule: top logged @ 9 (> 8.5) → back-offs −2 kg (84 → 82); @ 8 → 84', [r.backOver, r.backOk]);
+  ok(r.backOver === 81 && r.backOk === 84, 'rule: top logged @ 9 (> 8.5) → back-offs −2 kg (target 82 → 81, v5.9 one swap 15 → 10); @ 8 → 84', [r.backOver, r.backOk]);
   ok(r.sq === 95 && r.sqN === 3, 'pause squat 3 × 4 @ 95 kg (≤ 97 after the max singles)', [r.sq, r.sqN]);
   ok(r.row === 'db_chest_row', 'Monday row stays chest-supported (left wrist, 3 Nov)', r.row);
   ok(r.lat === 10 && r.curl === 10.5, 'lean-away 10 kg · EZ curl 10.5/sleeve', [r.lat, r.curl]);

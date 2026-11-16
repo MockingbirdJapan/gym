@@ -97,8 +97,8 @@ let URL;
   const ROW1 = { db_row_1arm: [{ date: '2026-11-02T01:00:00.000Z', day: '2026-11-02', session: 'MON', week: 6, block: 'B2', tier: 'A3', eq: 'hexdb',
     sets: [{ kind: 'work', in: 27.5, total: 27.5, reps: 12, rpe: 6 }, { kind: 'work', in: 27.5, total: 27.5, reps: 12, rpe: 6 }] }] };
   p = await page(browser, '2026-11-09T19:00:00+09:00', { history: ROW1 });
-  r = await p.evaluate(() => { beginSession('MON'); const ex = S.exercises.find(e => e.exId === 'db_chest_row'); const si = ex.sets.findIndex(s => s.kind !== 'wu'); return suggestFor(ex, si); });
-  ok(r && r.v === 20 && /first time · ~75% of your one-arm DB row \(27\.5 kg\)/.test(r.why), 'first chest-supported row: starts at 20 kg (~75% of the one-arm row 27.5)', r);
+  r = await p.evaluate(() => { beginSession('MON'); const ex = S.exercises.find(e => e.exId === 'db_chest_row'); const w = ex.sets.map((s, i) => i).filter(i => ex.sets[i].kind !== 'wu'); return { r1: suggestFor(ex, w[0]).v, top: suggestFor(ex, w[1]) }; });
+  ok(r && r.top.v === 20 && /first time · ~75% of your one-arm DB row \(27\.5 kg\)/.test(r.top.why) && r.r1 === 17.5, 'first chest-supported row: top sets 20 kg (~75% of the one-arm row 27.5), v5.9 ramp set 17.5', r);
   await p.close();
 
   console.log('e1RM: deload week leaves e1RM alone');

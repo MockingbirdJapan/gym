@@ -264,7 +264,7 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
     const out = {}; const iso = '2026-10-12';
     out.start = hangState().level; out.pullups = pickVisible('pullups');
     beginSession('MON'); if (S.previewing) startLive();
-    const ei = S.exercises.findIndex(e => e.exId === 'dead_hang'); const ex = S.exercises[ei];
+    const ei = S.exercises.findIndex(e => e.exId === 'dead_hang'); const ex = S.exercises[ei]; ex.skipped = false; // v5.9: optional on Monday, off by default
     const wk = ex.sets.map((s, i) => [s, i]).filter(([s]) => s.kind !== 'wu');
     wk.forEach(([s, i]) => { S.modal = { ei, si: i }; S.currentKg = 0; S.currentReps = 10; S.currentRpe = 7; logSet(); });
     const flags = []; hangProgress(iso, flags);
