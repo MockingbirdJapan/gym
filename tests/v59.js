@@ -70,7 +70,7 @@ let URL;
   console.log('Version + Monday layout');
   p = await page(browser, MON16, {});
   r = await p.evaluate(H + `beginSession('MON'); ({ v: APP_VERSION, hang: S.exercises.find(e => e.exId === 'dead_hang').skipped })`);
-  ok(r.v === '5.9', 'APP_VERSION is 5.9', r.v);
+  ok(/^5\.9(\.|$)/.test(r.v), 'APP_VERSION is 5.9.x', r.v);
   ok(r.hang === true, 'Monday dead hang is optional, off by default', r.hang);
   await p.close();
 

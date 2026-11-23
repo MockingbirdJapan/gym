@@ -24,6 +24,7 @@ node tests/v56.js
 node tests/v57.js
 node tests/v58.js
 node tests/v59.js
+node tests/v591.js
 ```
 
 `CHROME=/path/to/chrome` uses an installed browser instead of Playwright's download. Each file serves `index.html` locally, fakes the clock (Asia/Tokyo) and the Notion proxy, and checks behaviour, not pixels. All checks must pass.
@@ -36,6 +37,9 @@ node tests/v59.js
 - `tests/v56.js` (54 checks): Monday row default, e1RM rules and the one-time repair, A3 RPE 8–9 and the effort nudge, the Thursday rebalance, rest defaults, the Notion outbox, milestone visibility.
 
 ## Changelog
+
+### v5.9.1 (23 Nov 2026)
+- Rest timer could get stuck off: the only on/off switch was the small link on the rest screen, and once off the rest screen never opens again. Now turning it off asks first, the session screen shows "REST TIMER IS OFF · tap to turn it on" while it is off, and Settings → Rest timer → Enabled is an ON / OFF switch (simple profile too).
 
 ### v5.9 (16 Nov 2026)
 - **Fewer plate changes.** Warm-ups on every barbell (bench, SSB, trap bar, EZ, camber, Smith) use big plates only: 20 / 15 / 10 / 5 / 2.5, nearest, never above the first work set (`bigPlateSnap`). Bridge back-offs (Mon bench, Sat SSB) are one change per sleeve from the top set: take one plate off or swap one for a lighter one, closest to the plan within 1 kg per sleeve, else the plan weight (`oneChangeBackoff`). 16 Nov: top 91 (20 + 15 + 0.5) → swap 15 → 10 = 81 kg (plan ~82). Normal-week back-offs still strip plates as before.

@@ -897,7 +897,7 @@ const SSB_WEDGE_FROM='2026-09-18'; // SSB logs on/after this date were on the AT
 // ═══════════════════════════════════════════════════════════════════════════
 // GYM v4 — Winter 2026 · core + variation · home + warehouse · Zwift-aware
 // ═══════════════════════════════════════════════════════════════════════════
-const APP_VERSION='5.9';
+const APP_VERSION='5.9.1';
 const PROXY='https://notion-proxy.vic-prado.workers.dev';
 const RIDES_DB_DEFAULT='2419668731db4db9a6a5bfa8d06b74b4'; // Notion "Cycling Rides" database
 const REST_PRESETS=[60,90,120,180];
@@ -2862,6 +2862,7 @@ function renderSession(){
       :`<div class="preview-banner"><div><div class="pv-t">PREVIEW · timer not running</div><div class="pv-s">swap exercises, reorder, check weights & plates. Logging a set or picking a warm-up also starts the session.</div></div><button class="pv-btn" onclick="startLive()">▶ START</button></div>`;
     if(!isLegacyKey(S.day)&&!SET.simple){const def=tmplDef(S.day);html+=`<div class="loc-row"><span class="loc-chip ${S.sessLoc}">${S.sessLoc==='H'?'HOME':'WAREHOUSE'}</span>${S.sessLoc!==def.loc?'<span class="loc-alt">location version</span>':''}<button class="loc-btn" onclick="openLocSwitch()">at the ${S.sessLoc==='H'?'warehouse':'home gym'} instead? ⇄</button></div>`;}
   }
+  if(!S.restEnabled)html+=`<div class="setup-warn rest-off-warn" onclick="setRestEnabled(true)" style="cursor:pointer">${SET.simple?'⏱ 休憩タイマー：オフ · タップでオン':'⏱ REST TIMER IS OFF · tap to turn it on'}</div>`; // v5.9.1
   if(S.adjust&&S.adjust.length)html+=`<div class="adj-banner">⚠ TODAY'S ADJUSTMENTS<br>${S.adjust.map(escHtml).join('<br>')}</div>`;
   if(!SET.simple&&!isLegacyKey(S.day)){const cw=changeoverWarn();if(cw.length)html+=`<div class="setup-warn">⇄ SETUP CHANGES<br>${cw.map(escHtml).join('<br>')}</div>`;}
   if(!S.warmupDismissed){
@@ -3277,7 +3278,14 @@ function buildRestPresets(){
     b.textContent=Math.floor(p/60)+'m'+(p%60?p%60+'s':'');
     b.onclick=()=>{S.restPreset=p;S.restTotal=p;S.restEnd=Date.now()+p*1000;ls('gym_rest_preset',p);buildRestPresets();updateRestUI();};w.appendChild(b);});
 }
-function toggleRestEnabled(){S.restEnabled=!S.restEnabled;ls('gym_rest_enabled',S.restEnabled);updateRestToggleLabel();}
+// v5.9.1: turning the timer off asks first (the rest-screen link was easy to hit by accident), and it can be
+// turned back on from the session screen or Settings — before, the only switch lived on the rest screen, which never opens once it is off.
+function setRestEnabled(on){S.restEnabled=!!on;ls('gym_rest_enabled',S.restEnabled);updateRestToggleLabel();
+  const a=document.querySelector('.screen.active');if(a&&a.id==='screen-settings')(SET.simple?renderSettingsSimple:renderSettings)();else if(a&&a.id==='screen-session')renderSession();}
+function toggleRestEnabled(){
+  if(!S.restEnabled)return setRestEnabled(true);
+  gymConfirm(SET.simple?'休憩タイマーをオフにしますか？（セッション画面か設定でオンに戻せます）':'Turn the rest timer off for every set? You can turn it back on from the session screen or Settings.',()=>setRestEnabled(false));
+}
 function updateRestToggleLabel(){document.getElementById('rest-toggle').textContent='rest timer: '+(S.restEnabled?'on':'off')+' · tap to '+(S.restEnabled?'disable':'enable');}
 function renderNextUp(cei,csi){
   const wrap=document.getElementById('rest-next-up');const content=document.getElementById('rest-next-content');
@@ -3777,7 +3785,7 @@ function renderSettingsSimple(){
     ${row('パターン',`<button class="settings-action${weekLayout()==='A'?' lay-on':''}" onclick="setWeekLayout('A')">A</button> <button class="settings-action${weekLayout()==='B'?' lay-on':''}" onclick="setWeekLayout('B')">B</button>`)}
     <div style="font-size:10px;color:var(--txt3);margin:-4px 0 6px">A：月・土にZwift　B：月・金にZwift（土は休み）</div>
     <div class="settings-sec-lbl">休憩タイマー</div>
-    ${row('設定',`<span style="font-size:10px;color:var(--txt3)">${S.restPreset}秒 · ${S.restEnabled?'オン':'オフ'}</span>`)}
+    ${row('設定',`<span style="font-size:10px;color:var(--txt3)">${S.restPreset}秒</span> `+[['on','オン'],['off','オフ']].map(([v,t])=>`<button class="settings-action${(S.restEnabled?'on':'off')===v?' lay-on':''}" onclick="setRestEnabled(${v==='on'})">${t}</button>`).join(' '))}
     <div class="settings-back" onclick="goHome()">← もどる</div>
     <div class="setup-note">GYM v${APP_VERSION} · ${PROFILES[PROFILE].name}</div>`;
 }
@@ -3836,7 +3844,7 @@ function renderSettings(){
     ${row('Core (C)',num('rest_C',SET.restTier.C,15))}
     ${row('Warm-up → first set',num('rest_WU',SET.restTier.WU,15))}
     ${row('Warm-up → first set, after an 85% single',num('rest_WU1',SET.restTier.WU1,15))}
-    ${row('Enabled',`<span style="font-size:10px;color:var(--txt3)">${S.restEnabled?'on':'off'}</span>`)}
+    ${row('Enabled',['on','off'].map(v=>`<button class="settings-action${(S.restEnabled?'on':'off')===v?' lay-on':''}" onclick="setRestEnabled(${v==='on'})">${v.toUpperCase()}</button>`).join(' '))}
     <div class="settings-sec-lbl">DATA</div>
     ${row('Backup (JSON, no API key)',`<button class="settings-action" onclick="exportBackup()">EXPORT</button> <button class="settings-action" onclick="document.getElementById('import-file').click()">IMPORT</button>`)}
     ${row('Clear session history',`<button class="settings-action settings-danger" onclick="clearHistory()">CLEAR</button>`)}
