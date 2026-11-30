@@ -89,15 +89,15 @@ let URL;
     const t = testTemplate().slots.find(s => s.id === 'mon_row');
     return { def: slot.def, picks: slot.picks, ids, tdef: t.def, note: TEMPLATES.MON.note };
   });
-  ok(r.def === 'db_chest_row' && r.ids.includes('db_chest_row') && !r.ids.includes('db_row_1arm'), 'Monday session uses the chest-supported DB row', r.ids);
-  ok(r.picks.includes('db_row_1arm'), 'one-arm DB row stays in the dropdown', r.picks);
-  ok(r.tdef === 'db_chest_row' && /chest-supported DB row/.test(r.note), 'bench-test day and the Monday note follow the new default');
+  ok(r.def === 'db_row_1arm' && r.ids.includes('db_row_1arm') && !r.ids.includes('db_chest_row'), 'Monday session uses the one-arm DB row (v5.9.2: AB-4100 at the warehouse)', r.ids);
+  ok(r.picks.includes('db_chest_row'), 'chest-supported row stays in the dropdown', r.picks);
+  ok(r.tdef === 'db_row_1arm' && /one-arm DB row/.test(r.note), 'bench-test day and the Monday note follow the new default');
   ok(p._errs.length === 0, 'no JS errors', p._errs);
   await p.close();
   const ROW1 = { db_row_1arm: [{ date: '2026-11-02T01:00:00.000Z', day: '2026-11-02', session: 'MON', week: 6, block: 'B2', tier: 'A3', eq: 'hexdb',
     sets: [{ kind: 'work', in: 27.5, total: 27.5, reps: 12, rpe: 6 }, { kind: 'work', in: 27.5, total: 27.5, reps: 12, rpe: 6 }] }] };
   p = await page(browser, '2026-11-09T19:00:00+09:00', { history: ROW1 });
-  r = await p.evaluate(() => { beginSession('MON'); const ex = S.exercises.find(e => e.exId === 'db_chest_row'); const w = ex.sets.map((s, i) => i).filter(i => ex.sets[i].kind !== 'wu'); return { r1: suggestFor(ex, w[0]).v, top: suggestFor(ex, w[1]) }; });
+  r = await p.evaluate(() => { beginSession('MON'); swapAltSel(S.exercises.findIndex(e => e.slot === 'mon_row'), { value: 'db_chest_row' }); const ex = S.exercises.find(e => e.exId === 'db_chest_row'); const w = ex.sets.map((s, i) => i).filter(i => ex.sets[i].kind !== 'wu'); return { r1: suggestFor(ex, w[0]).v, top: suggestFor(ex, w[1]) }; });
   ok(r && r.top.v === 20 && /first time · ~75% of your one-arm DB row \(27\.5 kg\)/.test(r.top.why) && r.r1 === 17.5, 'first chest-supported row: top sets 20 kg (~75% of the one-arm row 27.5), v5.9 ramp set 17.5', r);
   await p.close();
 
@@ -235,7 +235,7 @@ let URL;
     return out;
   });
   ok(!r.thu.includes('thu_fly') && !r.thu.includes('thu_push'), 'Thursday: fly and pushdown gone', r.thu);
-  ok(r.wed.includes('wed_curl') && r.wc.def === 'db_incline_curl' && r.wc.s === 3, 'Wednesday: + biceps slot, 3 × DB incline curl', r.wc);
+  ok(r.wed.includes('wed_curl') && r.wc.def === 'ez_curl' && r.wc.s === 3, 'Wednesday: + biceps slot, 3 × EZ curl (v5.9.2; was DB incline curl)', r.wc);
   ok(!r.sat.includes('sat_extra'), 'Saturday: DB laterals off by default (v5.7)', r.sat);
   ok(r.tgt.Biceps === 6 && r.tgt['Side delts'] === 7 && r.tgt.Triceps === 6 && r.tgt['Chest fly'] === undefined, 'weekly targets: biceps 6, side delts 7, triceps 6, no chest-fly row', r.tgt);
   ok(r.nanoThu.includes('thu_fly') && r.nanoThu.includes('thu_push') && !r.nanoWed.includes('wed_curl') && r.pvThu.includes('thu_fly'), 'Programme B (Nano) keeps its Thursday fly + pushdown, no extra Wednesday curl', { thu: r.nanoThu, wed: r.nanoWed });

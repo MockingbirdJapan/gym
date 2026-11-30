@@ -123,7 +123,7 @@ let URL;
 
   const rowH = hist('db_chest_row', '2026-11-16', 'MON', [W(20, 12, 7, 7.5), W(27.5, 10, 7, 7.5), W(27.5, 12, 6.5, 7.5)]);
   p = await page(browser, MON23, { history: rowH });
-  r = await p.evaluate(H + `beginSession('MON'); startLive(); ({ s: [0, 1, 2].map(n => __in('db_chest_row', n)), why: suggestFor(__ex('db_chest_row'), __ws('db_chest_row')[0].i).why })`);
+  r = await p.evaluate(H + `beginSession('MON'); swapAltSel(S.exercises.findIndex(e => e.slot === 'mon_row'), { value: 'db_chest_row' }); startLive(); ({ s: [0, 1, 2].map(n => __in('db_chest_row', n)), why: suggestFor(__ex('db_chest_row'), __ws('db_chest_row')[0].i).why })`);
   ok(r.s[0] < 27.5 && r.s[1] === 27.5 && r.s[2] === 27.5 && /ramp set/.test(r.why), 'chest row: ramp set, then 27.5 × 2', r);
   r = await p.evaluate(H + `__log('db_chest_row', 0, 22.5, 12, 6); __log('db_chest_row', 1, 27.5, 12, 7.5); __log('db_chest_row', 2, 27.5, 12, 7.5);
     ({ hit: dbCeilingHit(__ex('db_chest_row')) })`);
@@ -142,7 +142,7 @@ let URL;
   ok(r.n === 3 && /REPS LEFT/.test(r.lbl) && /4\+/.test(r.txt[0]) && /2–3/.test(r.txt[1]) && /0–1/.test(r.txt[2]), 'lean-away: 3 buttons 4+ / 2–3 / 0–1 left', r);
   ok(r.rpe === 7.5, '"2–3 left" logs RPE 7.5', r.rpe);
   ok(r.tgt.join(',') === 'false,true,false', 'target RPE 8 lights up "2–3 left"', r.tgt);
-  ok(r.bn === 9 && r.blbl === 'PERCEIVED EXERTION', 'bench keeps the full RPE grid', r);
+  ok(r.bn === 10 && r.blbl === 'PERCEIVED EXERTION', 'bench keeps the full RPE grid (5–10 from v5.9.2)', r);
   ok(!p._errs.length, 'no JS errors', p._errs);
   await p.close();
 

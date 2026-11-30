@@ -25,6 +25,7 @@ node tests/v57.js
 node tests/v58.js
 node tests/v59.js
 node tests/v591.js
+node tests/v592.js
 ```
 
 `CHROME=/path/to/chrome` uses an installed browser instead of Playwright's download. Each file serves `index.html` locally, fakes the clock (Asia/Tokyo) and the Notion proxy, and checks behaviour, not pixels. All checks must pass.
@@ -34,9 +35,16 @@ node tests/v591.js
 - `tests/v57.js` (39 checks): the B2 bridge targets (weeks 7–9), Thursday / Saturday layout, the 32 kg adjustable DB, the auto-adjust rules, bench e1RM from Monday only, the target-RPE display, T's badge.
 - `tests/v59.js` (22 checks): Monday dead hang off by default, big-plate warm-ups (bench, SSB, trap bar), one-change bridge back-offs (16 Nov: 81 kg, wk 9: 87 kg), the rest card's plate change, straight barbell / ramped DB accessory sets, the DB ceiling with a ramp set, the 3-button accessory RPE.
 - `tests/v58.js` (14 checks): bridge plan weight as a minimum (last week's weight at or under its target RPE wins), the pause squat and trap bar RDL hold untouched, the lighter-than-last flag skipped when you lifted the app's suggestion, `sg` stored on logged sets.
+- `tests/v592.js` (18 checks): RPE 5 on the grid and the gold button under a ≤ 5.5 cap, sets under RPE 6 never move e1RM, Thursday Smith incline first, the closed-warehouse Thursday without the AB-4100, Saturday incline off, Wednesday EZ curl, Monday one-arm row, peak-week lean-away.
 - `tests/v56.js` (54 checks): Monday row default, e1RM rules and the one-time repair, A3 RPE 8–9 and the effort nudge, the Thursday rebalance, rest defaults, the Notion outbox, milestone visibility.
 
 ## Changelog
+
+### v5.9.2 (30 Nov 2026)
+- **RPE 5 on the grid.** The grid ran 6–10, so a light cap (Monday pause squat ≤ 5.5 in peak week 10; deload caps) could only be logged as 6 → "over target". The grid is now 5–10 (two rows of five). A cap between two buttons lights the highest button under it (≤ 5.5 → 5 is gold, `gridGold`). Sets under RPE 6 never move e1RM (`E1_MIN_RPE`); tested sets are unaffected.
+- **AB-4100 moves to the warehouse (from Thu 3 Dec).** Thursday: Smith incline first (the week's only incline), then Smith seated OHP. Saturday: camber incline optional, off by default. Wednesday biceps: EZ curl by default (incline curl stays a pick). Monday row: one-arm DB row on the flat bench by default (chest-supported row stays a pick). Closed-warehouse Thursday at home: flat camber press, landmine press and one-arm row stand in (no DB incline, seated DB press or chest-supported row).
+- Not changed: bench e1RM in week 10. Week 10 (opener practice) counts as a normal week by design (`isReducedWeek` = deload or peak wk 11+), so 95 × 3 @ 8 moving e1RM 110.7 → 110.0 is correct. Lean-away: peak weeks already start from your heaviest on-target set (17.5 kg after 30 Nov), so no change was needed.
+- Tests: v54 / v56 / v57 / v59 expectations moved to the new defaults (chest-row checks now swap the row in first). New `tests/v592.js`.
 
 ### v5.9.1 (23 Nov 2026)
 - Rest timer could get stuck off: the only on/off switch was the small link on the rest screen, and once off the rest screen never opens again. Now turning it off asks first, the session screen shows "REST TIMER IS OFF · tap to turn it on" while it is off, and Settings → Rest timer → Enabled is an ON / OFF switch (simple profile too).

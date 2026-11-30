@@ -118,10 +118,10 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
   });
   ok(tc.mb.tier === 'P1' && tc.mb.lift === 'bench' && tc.mb.def === 'bench_bd' && tc.mb.cal, 'Mon: heavy BD bench is the priority lift (with calibration)');
   ok(tc.ms.tier === 'S2R' && tc.ms.def === 'ssb_pause_w' && tc.ms.rx.B1.s === 3 && tc.ms.rx.B1.r === 4 && tc.ms.rx.B1.cap === 6 && !tc.ms.cal, 'Mon: light pause squat 3×4 @ RPE ≤ 6, no calibration');
-  ok(!tc.mr.opt && tc.mr.def === 'db_chest_row' && tc.mr.picks.includes('db_row_1arm') && tc.md === 'db_leanaway', 'Mon: chest-supported DB row on by default (v5.6), one-arm row still a pick; lean-away lateral default');
+  ok(!tc.mr.opt && tc.mr.def === 'db_row_1arm' && tc.mr.picks.includes('db_chest_row') && tc.md === 'db_leanaway', 'Mon: one-arm DB row on by default (v5.9.2, AB-4100 at the warehouse), chest-supported row still a pick; lean-away lateral default');
   ok(tc.wc.def === 'bench_bd_cg' && tc.wc.tier === 'S2' && tc.wc.rx.B1.s === 4 && tc.wc.rx.B1.lo === 5 && tc.wc.rx.B1.hi === 6 && tc.wc.rx.B1.rpe === 8, 'Wed: close-grip BD bench 4×5–6 @ RPE ≤ 8');
   ok(tc.wp === 'chinups' && tc.wh.hang && tc.wr === 'fam_camber_row' && tc.wd.opt && tc.wd.on === false, 'Wed: dead-hang warm-up, chin-ups, camber row family, dips optional');
-  ok(JSON.stringify(tc.thu) === '["smith_seated_ohp","smith_incline","fam_pulldown","fam_row","fam_oh_ext","fam_cable_lat","fam_facepull","leg_curl","leg_ext"]', 'Thu (Programme A): the 9 slots in order — v5.7: Smith OHP first; fly + pushdown out in v5.6 (' + tc.thu.join(',') + ')');
+  ok(JSON.stringify(tc.thu) === '["smith_incline","smith_seated_ohp","fam_pulldown","fam_row","fam_oh_ext","fam_cable_lat","fam_facepull","leg_curl","leg_ext"]', 'Thu (Programme A): the 9 slots in order — v5.9.2: Smith incline first; fly + pushdown out in v5.6 (' + tc.thu.join(',') + ')');
   ok(tc.sq.tier === 'P1' && tc.sq.lift === 'ssb_w' && !tc.sq.testOnly && !tc.vol, 'Sat: SSB wedge is a weekly priority lift; fixed-load volume slot retired');
   ok(tc.satPB.def === 'bench_bd_pause' && tc.satPB.rx.B1.r === 4 && tc.satPB.rx.B1.cap === 7 && tc.hinge.def === 'trap_rdl' && tc.hinge.rx.B1.rpe === 7.5, 'Sat: paused bench 3×4 @ 7, trap bar RDL 3×6–8 @ ≤ 7.5');
   ok(tc.calf.lo === 10 && tc.calf.hi === 15 && !tc.defB, 'Sat calves 3 × 10–15; no automatic block rotations (no defB)');
@@ -494,7 +494,7 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
   console.log('v5.4: warehouse closed → Thursday at home');
   r = await onDay(browser, T.THU03D, 'THU', '', SUMMARY, 'THU');
   const thIds = r.res.ex.filter(e => !e.skipped).map(e => e.id);
-  ok(['db_incline_30', 'pullups', 'db_seated_press', 'db_chest_row', 'db_oh_ext'].every(id => thIds.includes(id)) && thIds[0] === 'db_seated_press' && !thIds.includes('db_lateral') && !thIds.includes('kb_swing') && !thIds.includes('dips') && !thIds.includes('db_flat_fly'), 'Thu 3 Dec (closed 1 Dec – 31 Jan): home version with the AB-4100 + DBs + KB swing, DB overhead extension instead of dips (v5.6): ' + thIds.join(','));
+  ok(['fam_camber_bench', 'pullups', 'landmine_press', 'db_row_1arm', 'db_oh_ext'].every(id => thIds.includes(id)) && thIds[0] === 'fam_camber_bench' && !thIds.includes('db_incline_30') && !thIds.includes('db_seated_press') && !thIds.includes('db_chest_row') && !thIds.includes('db_lateral') && !thIds.includes('kb_swing') && !thIds.includes('dips') && !thIds.includes('db_flat_fly'), 'Thu 3 Dec (closed 1 Dec – 31 Jan): home version without the AB-4100 (v5.9.2): flat camber press first, landmine press, one-arm row, DB overhead extension: ' + thIds.join(','));
   ok(r.res.adjust.some(a => /Warehouse closed/.test(a)), 'session says why it is at home');
   p = await newPage(browser, T.THU03D, seedV());
   const cw = await p.evaluate(() => { beginSession('THU'); const w = changeoverWarn(); goHome(); return { w, card: document.getElementById('day-cards').textContent }; });
@@ -518,7 +518,7 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
     return { card, ids, still, logged: S.exercises[ei].sets.some(s => s.in != null), loc: S.sessLoc, vis: pickVisible('nfam_lat') };
   });
   ok(/GYM NANO · PREVIEW \(Programme B\)/.test(nPv.card) && /WED · B PREVIEW/.test(nPv.card) && /THU · B PREVIEW/.test(nPv.card), 'preview: Programme B cards on home');
-  ok(nPv.loc === 'H' && ['db_incline_30', 'nfam_pulldown', 'db_seated_press', 'nano_row_1arm', 'nano_fly_1arm', 'nfam_ohe', 'nfam_push', 'nano_leg_curl'].every(id => nPv.ids.includes(id)) && !nPv.ids.includes('fam_cable_lat'), 'preview Thursday at home: DB incline, Nano pulldown / row / fly / overhead ext / pushdown / leg curl; laterals + face pull moved to Wednesday (' + nPv.ids.join(',') + ')');
+  ok(nPv.loc === 'H' && ['fam_camber_bench', 'nfam_pulldown', 'landmine_press', 'nano_row_1arm', 'nano_fly_1arm', 'nfam_ohe', 'nfam_push', 'nano_leg_curl'].every(id => nPv.ids.includes(id)) && !nPv.ids.includes('fam_cable_lat'), 'preview Thursday at home: flat camber + landmine press (v5.9.2), Nano pulldown / row / fly / overhead ext / pushdown / leg curl; laterals + face pull moved to Wednesday (' + nPv.ids.join(',') + ')');
   ok(nPv.still === true && nPv.logged === false, 'preview: START and logging stay off');
   await p.evaluate(() => { SET.nano = 'installed'; saveSettings(); });
   const nIn = await p.evaluate(() => { beginSession('WED'); return S.exercises.map(e => e.exId); });
@@ -560,7 +560,7 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
   p = await newPage(browser, T.THU03D, seedV(`localStorage.setItem('gym_history', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('gym_history')),
     {bench_bd:[{day:'2026-11-02',session:'MON',sets:[{kind:'top',in:35,total:90,reps:3,rpe:8.5}]}]})));`));
   const misc = await p.evaluate(() => {
-    beginSession('THU'); startLive(); const ei = S.exercises.findIndex(e => e.exId === 'db_incline_30');
+    beginSession('THU'); swapAltSel(S.exercises.findIndex(e => e.slot === 'thu_incline'), { value: 'db_incline_30' }); startLive(); const ei = S.exercises.findIndex(e => e.exId === 'db_incline_30');
     [1, 2, 3].forEach(si => { S.modal = { ei, si }; S.currentKg = 27.5; S.currentReps = 10; S.currentRpe = 8; logSet(); closeModal(); });
     endSession();
     const flags = S.lastSummary.flags.map(f => f.t).join(' | ');
