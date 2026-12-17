@@ -95,7 +95,6 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
       if (!s.picks.includes(s.def)) bad.push(k + ':' + s.id + ' def not in picks');
       s.picks.forEach(id => { if (!EX[id]) bad.push(k + ':' + s.id + ' pick ' + id); });
       Object.values(s.defB || {}).forEach(id => { if (!EX[id]) bad.push(k + ':' + s.id + ' defB ' + id); });
-      [s.nanoDef, s.nanoHome].filter(Boolean).forEach(id => { if (!EX[id]) bad.push(k + ':' + s.id + ' nano ' + id); });
     }
     for (const [id, e] of Object.entries(EX)) (e.fam || []).forEach(v => { if (!EX[v]) bad.push('family ' + id + ':' + v); else if (EX[v].eq !== e.eq && !(EX[v].eq === 'cable' && e.eq === 'ft1')) bad.push('family eq ' + id + ':' + v); });
     for (const [k, t] of Object.entries(TEMPLATES_T)) for (const s of t.slots) s.picks.concat([s.def]).forEach(id => { if (!EX[id]) bad.push('T ' + k + ':' + id); });
@@ -113,7 +112,7 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
     const sl = (d, id) => TEMPLATES[d].slots.find(s => s.id === id);
     return { mb: sl('MON', 'mon_bench'), ms: sl('MON', 'mon_squat'), mr: sl('MON', 'mon_row'), md: sl('MON', 'mon_delts').def,
       wc: sl('WED', 'wed_cg'), wp: sl('WED', 'wed_pull').def, wr: sl('WED', 'wed_row').def, wd: sl('WED', 'wed_dips'), wh: sl('WED', 'wed_hang'),
-      thu: TEMPLATES.THU.slots.filter(s => !s.nanoOnly).map(s => s.def), sq: sl('SAT', 'sat_squat'), vol: sl('SAT', 'sat_squat_vol'), satPB: sl('SAT', 'sat_bench'), hinge: sl('SAT', 'sat_hinge'),
+      thu: TEMPLATES.THU.slots.map(s => s.def), sq: sl('SAT', 'sat_squat'), vol: sl('SAT', 'sat_squat_vol'), satPB: sl('SAT', 'sat_bench'), hinge: sl('SAT', 'sat_hinge'),
       calf: sl('SAT', 'sat_calves').rx.B1, defB: Object.values(TEMPLATES).some(t => t.slots.some(s => s.defB)) };
   });
   ok(tc.mb.tier === 'P1' && tc.mb.lift === 'bench' && tc.mb.def === 'bench_bd' && tc.mb.cal, 'Mon: heavy BD bench is the priority lift (with calibration)');
@@ -505,24 +504,13 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
   ok(open === 'W', 'clearing the dates puts Thursday back at the warehouse');
   await p.close();
 
-  console.log('v5.4: Gym Nano off / preview / installed');
+  console.log('Gym Nano off / installed (v6.0: the preview mode is gone)');
   p = await newPage(browser, T.WED04N, seedV());
   const nOff = await p.evaluate(() => ({ vis: pickVisible('nfam_lat'), wed: (beginSession('WED'), S.exercises.map(e => e.exId)), card: (goHome(), document.getElementById('day-cards').textContent) }));
   ok(nOff.vis === false && !nOff.wed.includes('nfam_lat') && !nOff.wed.includes('nfam_face') && !/PREVIEW \(Programme B\)/.test(nOff.card), 'off: no Nano exercises or cards anywhere');
-  await p.evaluate(() => { SET.nano = 'preview'; saveSettings(); });
-  const nPv = await p.evaluate(() => {
-    goHome(); const card = document.getElementById('day-cards').textContent;
-    beginSession('PV_THU'); const ids = S.exercises.map(e => e.exId);
-    startLive(); const still = S.previewing;
-    const ei = S.exercises.findIndex(e => e.exId === 'nfam_pulldown'); S.modal = { ei, si: 0 }; S.currentKg = 30; S.currentReps = 10; S.currentRpe = 8; logSet();
-    return { card, ids, still, logged: S.exercises[ei].sets.some(s => s.in != null), loc: S.sessLoc, vis: pickVisible('nfam_lat') };
-  });
-  ok(/GYM NANO · PREVIEW \(Programme B\)/.test(nPv.card) && /WED · B PREVIEW/.test(nPv.card) && /THU · B PREVIEW/.test(nPv.card), 'preview: Programme B cards on home');
-  ok(nPv.loc === 'H' && ['fam_camber_bench', 'nfam_pulldown', 'landmine_press', 'nano_row_1arm', 'nano_fly_1arm', 'nfam_ohe', 'nfam_push', 'nano_leg_curl'].every(id => nPv.ids.includes(id)) && !nPv.ids.includes('fam_cable_lat'), 'preview Thursday at home: flat camber + landmine press (v5.9.2), Nano pulldown / row / fly / overhead ext / pushdown / leg curl; laterals + face pull moved to Wednesday (' + nPv.ids.join(',') + ')');
-  ok(nPv.still === true && nPv.logged === false, 'preview: START and logging stay off');
   await p.evaluate(() => { SET.nano = 'installed'; saveSettings(); });
   const nIn = await p.evaluate(() => { beginSession('WED'); return S.exercises.map(e => e.exId); });
-  ok(nIn.includes('nfam_face') && nIn.includes('nfam_lat') && !nIn.includes('db_rear_fly'), 'installed: Wednesday gets the Nano face pull + lateral (' + nIn.join(',') + ')');
+  ok(nIn.includes('nfam_sap') && nIn.includes('nfam_ohe') && nIn.includes('ez_curl') && !nIn.includes('chinups'), 'installed: Wednesday gets the Nano straight-arm pulldown + overhead extension, keeps EZ curl, no chin-ups (' + nIn.join(',') + ')');
   await p.close();
 
   console.log('v5.4: per-set variants (camber bar handles)');

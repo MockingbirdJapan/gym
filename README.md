@@ -7,7 +7,7 @@ Single-file PWA for the Winter 2026 strength program (V and T profiles). Saves s
 `index.html` is the whole app **and** its source. The program data lives near the top of the script:
 
 - `EX` — exercise library (one id = one implement + grip + variation = its own history)
-- `TEMPLATES` — V's sessions (MON A / WED B / THU C / SAT D; FRI kept only as `retired`); `TEMPLATES_T` — T's (TOMO_A / TOMO_B)
+- `TEMPLATES` — V's sessions without the Gym Nano (MON A / WED B / THU C / SAT D; FRI kept only as `retired`); `TEMPLATES_NANO` (v6.0) — the week with it (adds NANO); `NANO_DEF` — Nano exercises, positions, attachments and cues; `TEMPLATES_T` — T's (TOMO_A / TOMO_B)
 - Families (v5.4): an `EX` entry with `fam` lists variant ids (camber handles, cable attachments). Each set carries `v`; history, suggestions and PRs live under the variant id
 - `WEEK_LAYOUTS` — week A and week B for both profiles (Settings → Week layout)
 
@@ -26,11 +26,13 @@ node tests/v58.js
 node tests/v59.js
 node tests/v591.js
 node tests/v592.js
+node tests/v60.js
 ```
 
 `CHROME=/path/to/chrome` uses an installed browser instead of Playwright's download. Each file serves `index.html` locally, fakes the clock (Asia/Tokyo) and the Notion proxy, and checks behaviour, not pixels. All checks must pass.
 
-- `tests/v54.js` (150 checks): program integrity, the winter schedule, calibration, dead hangs, bar weights and totals, snapping and plate-stripping back-offs, week layouts, ride cards, the effort nudge, light-squat stop, rest by tier, the Notion table, the bench-e1RM fix, v5.3 warm-ups, the → S1 timer and the any-day bench test, the v5.4 week and blocks, the checkpoint, warehouse closure, Gym Nano off/preview/installed, per-set variants, the DB ceiling, milestones, the weekly review, the check-in, and T's profile.
+- `tests/v60.js` (46 checks): the one-time repair, the Nano week, Nano day / warehouse day, position hints, guide, bar check, attachments and modes, the 0.5 → 1 kg step, tested SSB singles, Settings.
+- `tests/v54.js` (147 checks): program integrity, the winter schedule, calibration, dead hangs, bar weights and totals, snapping and plate-stripping back-offs, week layouts, ride cards, the effort nudge, light-squat stop, rest by tier, the Notion table, the bench-e1RM fix, v5.3 warm-ups, the → S1 timer and the any-day bench test, the v5.4 week and blocks, the checkpoint, warehouse closure, Gym Nano off/installed, per-set variants, the DB ceiling, milestones, the weekly review, the check-in, and T's profile.
 - `tests/v55.js` (25 checks): history baseline that skips reduced weeks, the missing-set fallback, the PR hold-off, template smoke test.
 - `tests/v57.js` (39 checks): the B2 bridge targets (weeks 7–9), Thursday / Saturday layout, the 32 kg adjustable DB, the auto-adjust rules, bench e1RM from Monday only, the target-RPE display, T's badge.
 - `tests/v59.js` (22 checks): Monday dead hang off by default, big-plate warm-ups (bench, SSB, trap bar), one-change bridge back-offs (16 Nov: 81 kg, wk 9: 87 kg), the rest card's plate change, straight barbell / ramped DB accessory sets, the DB ceiling with a ramp set, the 3-button accessory RPE.
@@ -39,6 +41,19 @@ node tests/v592.js
 - `tests/v56.js` (54 checks): Monday row default, e1RM rules and the one-time repair, A3 RPE 8–9 and the effort nudge, the Thursday rebalance, rest defaults, the Notion outbox, milestone visibility.
 
 ## Changelog
+
+### v6.0 (17 Dec 2026)
+- **Gym Nano week** (`TEMPLATES_NANO`, Settings → Gym Nano ON / OFF). Mon + one-arm row and lateral at hip height; Wed + straight-arm pulldown and overhead extension (chin-ups, dead hang, skull crushers, DB rear fly out; EZ curl stays); Thu = NANO DAY (22 sets: hip → high → shoulder → low); Sat + leg curl and low lateral, optional Pallof press. While the warehouse is open Thursday shows both cards and either one counts. The old preview mode and Programme B are gone. OFF = the v5.9.2 week.
+- **Position hints.** Every Nano exercise shows where the unit goes (HIGH ~190 / SHOULDER ~140 / HIP ~75 / LOW ~20 cm, or your own hole number from Settings), what to clip on, and whether to move it. Also in the set window and on the rest screen. First Nano exercise of a session: knob and tape check.
+- **Nano guide** (Thursday card, hints, Settings): rack diagram, mounting, one-pin mount test, cable start length, modes, every exercise, attachments.
+- **Attachments and modes per set.** Standard / eccentric / chain; each mode has its own history (variant id `…~ecc`, `…~chain`), first set ~80% of standard. Atlas bar, Eclipse grip and ergo handles also added to the warehouse cable families.
+- **Nano load step:** 0.5 kg to 10 kg, then 1 kg.
+- **Bar check.** The set window names the bar and its weight, large until the first work set is logged; OTHER BAR? swaps to the same slot's exercise on another bar.
+- **Trap-bar row** (34.5 kg, own history) added to the Wednesday row slot.
+- **One-time repair** (`fixV60`, originals kept in `gym_fix_v60`): 2 Dec removed from camber wide rows (it was the SSB); 18 + 25 Nov moved to Trap-bar row (probable, from memory); PRs rebuilt; camber wide restarts at 25/sleeve; SSB e1RM 145 and bench e1RM 105 (both tested 12 Dec); Nano switched on.
+- **Maxes.** Tested SSB singles now set e1RM directly, like the bench test. Goals: bench 110, SSB 150; milestone M6 = 112.5.
+- Warehouse Thursday (Nano week): landmine press and pull-ups out of the picks, one-arm rear-delt fly (Eclipse) on.
+- Tests: preview checks removed from v54; v56 / v59 expectations moved to the new rules. New `tests/v60.js`.
 
 ### v5.9.2 (30 Nov 2026)
 - **RPE 5 on the grid.** The grid ran 6–10, so a light cap (Monday pause squat ≤ 5.5 in peak week 10; deload caps) could only be logged as 6 → "over target". The grid is now 5–10 (two rows of five). A cap between two buttons lights the highest button under it (≤ 5.5 → 5 is gold, `gridGold`). Sets under RPE 6 never move e1RM (`E1_MIN_RPE`); tested sets are unaffected.
