@@ -27,11 +27,13 @@ node tests/v59.js
 node tests/v591.js
 node tests/v592.js
 node tests/v60.js
+node tests/v61.js
 ```
 
 `CHROME=/path/to/chrome` uses an installed browser instead of Playwright's download. Each file serves `index.html` locally, fakes the clock (Asia/Tokyo) and the Notion proxy, and checks behaviour, not pixels. All checks must pass.
 
-- `tests/v60.js` (46 checks): the one-time repair, the Nano week, Nano day / warehouse day, position hints, guide, bar check, attachments and modes, the 0.5 → 1 kg step, tested SSB singles, Settings.
+- `tests/v61.js` (25 checks): the 17 Dec history move, default modes, remembered attachment + mode, automatic / your own +kg, Nano-day pairs, BD back squat on Saturday.
+- `tests/v60.js` (43 checks): the one-time repair, the Nano week, Nano day / warehouse day, position hints, guide, bar check, attachments and modes, the 0.5 → 1 kg step, tested SSB singles, Settings.
 - `tests/v54.js` (147 checks): program integrity, the winter schedule, calibration, dead hangs, bar weights and totals, snapping and plate-stripping back-offs, week layouts, ride cards, the effort nudge, light-squat stop, rest by tier, the Notion table, the bench-e1RM fix, v5.3 warm-ups, the → S1 timer and the any-day bench test, the v5.4 week and blocks, the checkpoint, warehouse closure, Gym Nano off/installed, per-set variants, the DB ceiling, milestones, the weekly review, the check-in, and T's profile.
 - `tests/v55.js` (25 checks): history baseline that skips reduced weeks, the missing-set fallback, the PR hold-off, template smoke test.
 - `tests/v57.js` (39 checks): the B2 bridge targets (weeks 7–9), Thursday / Saturday layout, the 32 kg adjustable DB, the auto-adjust rules, bench e1RM from Monday only, the target-RPE display, T's badge.
@@ -41,6 +43,16 @@ node tests/v60.js
 - `tests/v56.js` (54 checks): Monday row default, e1RM rules and the one-time repair, A3 RPE 8–9 and the effort nudge, the Thursday rebalance, rest defaults, the Notion outbox, milestone visibility.
 
 ## Changelog
+
+### v6.1 (19 Dec 2026)
+- **One-line Nano hints:** "NANO → HIGH · RO-T8 · SHORT BAR" or "NANO STAYS HIGH · …" on the card, set window and rest screen. No drawings, cues or mount warnings (one-pin tape test passed at 60 kg, 19 Dec). The guide keeps the details.
+- **Chain / eccentric +kg**, as on the Nano's screen (45 +9). Automatic: chain +25%, eccentric +20% of the weight, whole kg, at least +1, following the weight. Change it yourself and your number is kept. Set squares, rest screen and Notion show "45+9".
+- **Default modes** (first time only; after that the app remembers your last attachment + mode): chain = standing press, pushdown; eccentric = pulldown, overhead extension, standing leg curl; standard = everything else. First time in a mode starts from that attachment's other modes.
+- **Nano day:** standing one-arm press (HIP) replaces the incline press (still a pick); seated pulldown with the RO-T8 short bar by default; pushdown defaults to ergo handles; high row moves to SHOULDER; chest fly optional, off (19 sets). **Pairs:** pulldown ↔ pushdown (HIGH) and high row ↔ rear-delt fly (SHOULDER) alternate set by set, 60 s between, 90 s after both.
+- **Saturday:** BD back squat is a squat-slot option (own history; never moves SSB e1RM).
+- **One-time fix** (`fixV61`, backup in `gym_fix_v61`): the 17 Dec Atlas "pushdown" sets (straight arms) move to straight-arm pulldown; Nano attachment/mode memory is cleared once so every Nano exercise starts from the v6.1 defaults.
+- Pairs now go back to the first exercise after the second (T's rounds too).
+- Tests: v60 expectations moved to v6.1. New `tests/v61.js`.
 
 ### v6.0 (17 Dec 2026)
 - **Gym Nano week** (`TEMPLATES_NANO`, Settings → Gym Nano ON / OFF). Mon + one-arm row and lateral at hip height; Wed + straight-arm pulldown and overhead extension (chin-ups, dead hang, skull crushers, DB rear fly out; EZ curl stays); Thu = NANO DAY (22 sets: hip → high → shoulder → low); Sat + leg curl and low lateral, optional Pallof press. While the warehouse is open Thursday shows both cards and either one counts. The old preview mode and Programme B are gone. OFF = the v5.9.2 week.

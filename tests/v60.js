@@ -62,12 +62,12 @@ const THU17 = '2026-12-17T15:00:00+09:00', MON21 = '2026-12-21T15:00:00+09:00', 
     sets: Object.fromEntries(['MON', 'WED', 'NANO', 'SAT'].map(k => [k, TEMPLATES_NANO[k].slots.filter(s => !(s.opt && !s.on) && EX[s.def].nano).reduce((a, s) => a + s.rx.B1.s, 0)])) }));
   ok(r.m.join() === 'bench_bd,ssb_pause_w,nfam_row1,nfam_lat', 'Mon', r.m);
   ok(r.w.join() === 'bench_bd_cg,fam_camber_row,ez_curl,nfam_sap,nfam_ohe', 'Wed: EZ curl kept, chin-ups / dead hang gone', r.w);
-  ok(r.n.join() === 'nfam_press,nfam_pd,nfam_hr,nfam_push,nfam_rear,nfam_fly,nfam_curl', 'Nano day: hip → high → shoulder → low', r.n);
+  ok(r.n.join() === 'nfam_spress,nfam_pd,nfam_push,nfam_hr,nfam_rear,nfam_curl', 'Nano day: hip → high → shoulder → low (v6.1: standing press, chest fly optional)', r.n);
   ok(r.s.join() === 'ssb_w,bench_bd_pause,trap_rdl,nfam_lcurl,nfam_latlow', 'Sat', r.s);
-  ok(r.sets.NANO === 22 && Object.values(r.sets).reduce((a, x) => a + x) === 40, '40 Nano sets a week, 22 on the Nano day', r.sets);
+  ok(r.sets.NANO === 19 && Object.values(r.sets).reduce((a, x) => a + x) === 37, '37 Nano sets a week, 19 on the Nano day (v6.1)', r.sets);
   ok(r.bad.length === 0, 'every pick exists', r.bad);
   r = await p.evaluate(() => Object.fromEntries(Object.values(TEMPLATES_NANO).flatMap(t => t.slots.map(s => s.def)).filter(d => EX[d].nano).map(d => [d, EX[EX[d].famDef].vl])));
-  ok(r.nfam_row1 === 'D-HANDLE' && r.nfam_ohe === 'NEOPRENE STRAP' && r.nfam_fly === 'D-HANDLE' && r.nfam_press === 'KAZ' && r.nfam_rear === 'ECLIPSE' && r.nfam_curl === 'ATLAS BAR' && /RO-T8/.test(r.nfam_pd), 'default attachments', r);
+  ok(r.nfam_row1 === 'D-HANDLE' && r.nfam_ohe === 'NEOPRENE STRAP' && r.nfam_fly === 'D-HANDLE' && r.nfam_spress === 'KAZ' && r.nfam_rear === 'ECLIPSE' && r.nfam_curl === 'ATLAS BAR' && r.nfam_pd === 'RO-T8 · SHORT BAR' && r.nfam_push === 'ERGO HANDLES', 'default attachments (v6.1: short bar, ergo handles)', r);
   r = await p.evaluate(() => { const g = {}; NANO_DEF.forEach(d => { const a = muscleOf(d.id); d.v.forEach(v => { if (muscleOf(v[0] + '~ecc') !== a) g[v[0]] = [a, muscleOf(v[0])]; }); }); return { g, m: NANO_DEF.map(d => d.id + ':' + muscleOf(d.id)) }; });
   ok(!Object.keys(r.g).length && r.m.filter(x => /null/.test(x)).join() === 'nfam_pallof:null', 'weekly review counts every Nano exercise under the right muscle', r);
   await p.close();
@@ -81,10 +81,10 @@ const THU17 = '2026-12-17T15:00:00+09:00', MON21 = '2026-12-21T15:00:00+09:00', 
 
   console.log('Hints, guide, bar check');
   p = await page(b, THU07, {});
-  r = await p.evaluate(() => { SET.nanoHoles.high = '24'; beginSession('NANO'); startLive(); renderSession(); const c = [...document.querySelectorAll('.nh')].map(e => e.textContent); __open('nfam_pd'); const m = document.getElementById('modal-hint').textContent; closeModal(); return { c, m }; });
-  ok(r.c.length === 7 && /PUT THE NANO AT HIP · ~75 cm/.test(r.c[0]) && /knob tight/.test(r.c[0]) && /KAZ/.test(r.c[0]), 'first card: where to put it, what to clip on, knob check', r.c[0]);
-  ok(/MOVE THE NANO → HIGH · hole 24/.test(r.c[1]) && /40 kg/.test(r.c[1]) && /STAYS AT HIGH/.test(r.c[2]) && /→ SHOULDER/.test(r.c[4]) && /→ LOW/.test(r.c[6]), 'move / stay prompts and your own hole number', r.c);
-  ok(/HIGH · hole 24/.test(r.m) && /RO-T8/.test(r.m), 'set window shows position + attachment', r.m);
+  r = await p.evaluate(() => { SET.nanoHoles.high = '24'; beginSession('NANO'); startLive(); renderSession(); const c = [...document.querySelectorAll('.nh1')].map(e => e.textContent); __open('nfam_pd'); const m = document.getElementById('modal-hint').textContent; closeModal(); return { c, m }; });
+  ok(r.c.length === 6 && r.c[0] === 'NANO → HIP · KAZ' && !r.c.some(x => /knob|60 kg|40 kg/.test(x)), 'v6.1: one line per card, no warnings', r.c);
+  ok(r.c[1] === 'NANO → HIGH (hole 24) · RO-T8 · SHORT BAR' && r.c[2] === 'NANO STAYS HIGH (hole 24) · ERGO HANDLES' && /NANO → SHOULDER/.test(r.c[3]) && /NANO → LOW/.test(r.c[5]), 'move / stay and your own hole number', r.c);
+  ok(r.m === 'NANO → HIGH (hole 24) · RO-T8 · SHORT BAR', 'set window shows position + attachment', r.m);
   r = await p.evaluate(() => { openNanoGuide(); const t = document.getElementById('nguide-body').textContent, a = document.getElementById('screen-nguide').classList.contains('active'); closeNanoGuide(); return { t, a, back: document.getElementById('screen-session').classList.contains('active') }; });
   ok(r.a && r.back && /MOUNT TEST/.test(r.t) && /Safety Start/.test(r.t) && /straight-arm pulldown/.test(r.t), 'guide opens from a session and goes back to it');
   ok(!p._errs.length, 'no errors', p._errs); await p.close();
@@ -98,16 +98,13 @@ const THU17 = '2026-12-17T15:00:00+09:00', MON21 = '2026-12-21T15:00:00+09:00', 
   console.log('Weights, attachments, modes');
   p = await page(b, THU07, {});
   r = await p.evaluate(() => { const w = validWeights(EQ('nano')); return [w[0], w[1], w.includes(9.5), w.includes(10.5), w.includes(11), w[w.length - 1]]; }); ok(r.join() === '3.5,4,true,false,true,100', '3.5–10 in 0.5 kg, then 1 kg', r);
-  r = await p.evaluate(() => { beginSession('NANO'); startLive(); __open('nfam_press'); const o = { chips: document.getElementById('modal-var').textContent }; __log(20, 10, 8); __open('nfam_press'); __log(20, 10, 8); __open('nfam_press'); setSetMode('ecc'); o.v = __ex('nfam_press').sets[S.modal.si].v; o.sel = [...document.querySelectorAll('#modal-var .von')].map(e => e.textContent).join(); __log(16, 8, 8); endSession(); o.h = Object.keys(S.history).filter(k => /press/.test(k)).sort().join(); o.vl = JSON.parse(localStorage.getItem('gym_varlast')).nfam_press; return o; });
-  ok(/STANDARD/.test(r.chips) && /ECCENTRIC/.test(r.chips) && /CHAIN/.test(r.chips) && r.sel === 'KAZ,ECCENTRIC', 'attachment + mode buttons', r);
-  ok(r.v === 'nano_press_kaz~ecc' && r.h === 'nano_press_kaz,nano_press_kaz~ecc', 'eccentric sets keep their own history', r); ok(r.vl === 'nano_press_kaz', 'next time starts in standard again', r.vl);
-  ok(!p._errs.length, 'no errors', p._errs);
-  await p.clock.setFixedTime(new Date('2027-01-14T15:00:00+09:00'));
-  r = await p.evaluate(() => { beginSession('NANO'); startLive(); __open('nfam_press'); const std = S.currentKg; setSetMode('ecc'); const ecc = S.currentKg; setSetMode('chain'); const ch = S.currentKg, why = S.modal.sg && S.modal.sg.why; closeModal(); return { std, ecc, ch, why }; });
-  ok(r.std >= 16 && r.std <= 21 && r.ecc < 20 && r.ch === 14 && /\(16\)/.test(r.why), 'next week: standard from standard, eccentric from eccentric, first chain work weight ~80% (16 of 20, ramp set 14)', r); ok(!p._errs.length, 'no errors', p._errs); await p.close();
+  r = await p.evaluate(() => { beginSession('NANO'); startLive(); __open('nfam_spress'); const o = { chips: document.getElementById('modal-var').textContent }; setSetMode('std'); __log(20, 10, 8); __open('nfam_spress'); __log(20, 10, 8); __open('nfam_spress'); setSetMode('ecc'); o.v = __ex('nfam_spress').sets[S.modal.si].v; __log(16, 8, 8); endSession(); o.h = Object.keys(S.history).filter(k => /spress/.test(k)).sort().join(); return o; });
+  ok(/STANDARD/.test(r.chips) && /ECCENTRIC/.test(r.chips) && /CHAIN/.test(r.chips), 'attachment + mode buttons', r);
+  ok(r.v === 'nano_spress_kaz~ecc' && r.h === 'nano_spress_kaz,nano_spress_kaz~ecc', 'each mode keeps its own history', r);
+  ok(!p._errs.length, 'no errors', p._errs); await p.close();
   p = await page(b, THU07, {});
-  r = await p.evaluate(() => { beginSession('NANO'); startLive(); __open('nfam_pd'); const one = document.getElementById('modal-target').textContent + document.getElementById('modal-set').textContent; setSetVar('nano_pd_mag'); const two = document.getElementById('modal-target').textContent + document.getElementById('modal-set').textContent; closeModal(); renderSession(); return { one, two, warn: document.getElementById('session-body').textContent.includes('60 kg test') }; });
-  ok(r.warn, 'MAG two-hand pulldown warns about the 60 kg mount test', r); await p.close();
+  r = await p.evaluate(() => { beginSession('NANO'); startLive(); __open('nfam_pd'); setSetVar('nano_pd_mag'); closeModal(); renderSession(); return { warn: /60 kg/.test(document.getElementById('session-body').textContent) }; });
+  ok(!r.warn, 'v6.1: no 60 kg mount warning (test passed 19 Dec)', r); await p.close();
   p = await page(b, THU07, {}); r = await p.evaluate(() => ['fam_pushdown:ft_push_atlas', 'fam_pushdown:ft_push_ergo', 'fam_oh_ext:ft_oh_ext_ecl', 'fam_cable_curl:ft_curl_atlas', 'fam_cable_lat:ft_lateral_ecl', 'fam_rear1:ft_rear_ecl'].filter(x => { const [f, v] = x.split(':'); return !EX[f].fam.includes(v) || !EX[v]; })); ok(!r.length, 'Atlas, ergo and Eclipse on the warehouse cable families', r); await p.close();
 
   console.log('Maxes and goals');
@@ -121,6 +118,6 @@ const THU17 = '2026-12-17T15:00:00+09:00', MON21 = '2026-12-21T15:00:00+09:00', 
   ok(r.t && r.h === '3', 'hole numbers save', r); ok(/chinups/.test(r.off) && !/nfam/.test(r.off), 'OFF brings the old week back', r.off);
   r = await p.evaluate(() => { goHistory(); const t = document.getElementById('hist-ex-list').textContent; return t; }); ok(/Trap-bar row/.test(r), 'History lists the trap-bar row'); ok(!p._errs.length, 'no errors', p._errs); await p.close();
   const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  ok(/APP_VERSION='6\.0'/.test(src), 'version 6.0');
+  ok(/APP_VERSION='6\.[0-9]/.test(src), 'version 6.x');
   await b.close(); server.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
