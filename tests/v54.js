@@ -573,8 +573,8 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
   p = await newPage(browser, T.MON28, () => { localStorage.clear(); localStorage.setItem('gym_profile', 'T'); localStorage.setItem('gym_week_layout', 'B'); });
   const tom = await p.evaluate(() => ({ simple: SET.simple, strip: [...document.querySelectorAll('.ws-s')].map(e => e.textContent), today: document.getElementById('ready-wrap').textContent, e1: S.e1 && S.e1.ssb_pause }));
   ok(tom.simple, 'her profile opens in simple mode');
-  ok(tom.strip[4] === 'z' && tom.strip[5] === '·' && tom.strip[0] === 'z', 'her strip unchanged (' + tom.strip.join('') + ')');
-  ok(/3時間/.test(tom.today), 'Monday Z2 card carries the 3 h long-ride rule');
+  ok(tom.strip.join('') === '全Z·上脚·◎', 'her strip is the v6.4 Nano week (' + tom.strip.join('') + ')');
+  ok(tom.today === '', 'a training day has no extra card: today is marked in the list (v6.4)');
   ok(!tom.e1, 'pause-squat seed is V-only');
   await p.evaluate(() => { S.day = null; startSession('TOMO_A'); });
   const tr = await p.evaluate(() => { S.modal = { ei: 0, si: 0 }; S.currentKg = 8; S.currentReps = 10; S.currentRpe = 7.5; logSet(); return S.restTotal; });

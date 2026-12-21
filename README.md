@@ -7,7 +7,7 @@ Single-file PWA for the Winter 2026 strength program (V and T profiles). Saves s
 `index.html` is the whole app **and** its source. The program data lives near the top of the script:
 
 - `EX` — exercise library (one id = one implement + grip + variation = its own history)
-- `TEMPLATES` — V's sessions without the Gym Nano (MON A / WED B / THU C / SAT D; FRI kept only as `retired`); `TEMPLATES_NANO` (v6.0) — the week with it (adds NANO); `NANO_DEF` — Nano exercises, positions, attachments and cues; `TEMPLATES_T` — T's (TOMO_A / TOMO_B)
+- `TEMPLATES` — V's sessions without the Gym Nano (MON A / WED B / THU C / SAT D; FRI kept only as `retired`); `TEMPLATES_NANO` (v6.0) — the week with it (adds NANO); `NANO_DEF` — Nano exercises, positions, attachments and cues; `TEMPLATES_T` — T's (v6.4: T_FULL / T_UPPER / T_LEGS, built from `T_DEF`; the two older keys are kept only as `retired`, so old history still reads)
 - Families (v5.4): an `EX` entry with `fam` lists variant ids (camber handles, cable attachments). Each set carries `v`; history, suggestions and PRs live under the variant id
 - `WEEK_LAYOUTS` — week A and week B for both profiles (Settings → Week layout)
 
@@ -30,10 +30,12 @@ node tests/v60.js
 node tests/v61.js
 node tests/v62.js
 node tests/v63.js
+node tests/v64.js
 ```
 
 `CHROME=/path/to/chrome` uses an installed browser instead of Playwright's download. Each file serves `index.html` locally, fakes the clock (Asia/Tokyo) and the Notion proxy, and checks behaviour, not pixels. All checks must pass.
 
+- `tests/v64.js` (47 checks): BD squats, the 21 Dec repair, no dumbbells at home, the backward walk, the Tuesday restart card, T's Nano week (rounds, one tap, rest, progression, resume, Notion).
 - `tests/v63.js` (32 checks): inverse chains (automatic / own second weight, 3.5 kg floor, history per mode), the SET ON THE NANO line, first set in a new mode, eccentric +30% from 4 Jan, the one-time default change.
 - `tests/v62.js` (36 checks): the Nano / functional-trainer warm-up, the warm-up ladder, the sore-spot check-in, what reaches Notion, warm-ups never moving e1RM / PRs / volume, resuming a v6.1 session, T unchanged.
 - `tests/v61.js` (26 checks): the 17 Dec history move, default modes, remembered attachment + mode, automatic / your own +kg, Nano-day pairs, BD back squat on Saturday.
@@ -47,6 +49,14 @@ node tests/v63.js
 - `tests/v56.js` (54 checks): Monday row default, e1RM rules and the one-time repair, A3 RPE 8–9 and the effort nudge, the Thursday rebalance, rest defaults, the Notion outbox, milestone visibility.
 
 ## Changelog
+
+### v6.4 (21 Dec 2026)
+- **T's Nano week** (`T_DEF`, `T_FULL` / `T_UPPER` / `T_LEGS`, `rounds:1`): pairs done back to back, one tap per set, rest (60 s, her own preset `gym_t_rest`) only after both. The card shows the Nano height (with V's saved hole), what to set on the Nano, reps and a cue, in Japanese. − / + changes the weight for the rounds that are left. Rows, pulldown and high row can switch standard ⇄ inverse, each with its own history. Two rounds until 17 Jan, then three on all of T_FULL and the first pair of T_LEGS (`T_ROUND3`). Progress: +1 rep (+5 s) a session, then the next Nano step; "tough" holds. A done set opens for a correction or an undo. T has no blocks, deloads or light weeks (`weekInfo`). Notion types: NANO FULL / NANO UPPER / NANO LEGS.
+- **Tuesday restart card** (`TUE_PLAN`, 22 Dec – 2 Feb) for both profiles, with watts, a tick each, and a count of the first five Tuesdays (a make-up on Wed / Thu counts). At 4 of 5, V's card says to start T's own Zwift trial on 26 Jan. The A / B rotation returns on 9 Feb.
+- **BD squats**: Monday adds BD pause, tempo, 1¼ and light (and SSB 1¼), all on the wedge; Saturday adds BD on the wedge next to BD flat. Own histories, never the SSB max. First weights come from the SSB max × a cautious factor. From week 15 (4 Jan) Monday defaults to BD pause. OTHER BAR? jumps to the same squat on the other bar.
+- **No dumbbells at home**: `gym_fix_v64` empties the home list, and every home dumbbell option leaves the menus. History stays. Moving a pair home in Settings brings them back.
+- **Backward walk** (Thursday, optional, off by default): sled mode, LOW, 4 × 20–40 s from 10 kg; handle at the stomach or harness.
+- One-time `gym_fix_v64`: the 21 Dec squats move from SSB pause squat to BD pause squat with BD totals (91 kg). The originals are kept in the same key.
 
 ### v6.3 (21 Dec 2026)
 - **Inverse chains** (`~inv`), a fourth Nano mode: heaviest with the cable in, lighter as you pull. The second weight is negative (`plus: -13` = "33 −13"). Automatic −40% of the main weight, whole kg, never ending under 3.5 kg; your own number is kept and shrinks only if the weight gets too light for it. Own history per attachment.
