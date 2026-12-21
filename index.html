@@ -125,7 +125,7 @@ body{font-family:'Courier New',monospace;color:var(--txt)}
 .sc.active-chip{border-color:var(--gold);background:var(--gold4)}
 .sc.pr-chip{border-color:var(--gold);background:var(--gold4)}
 .sc-lbl{font-size:6px;color:var(--txt3);letter-spacing:0.5px}
-.sc-lbl.wu-lbl{color:#2a2000}
+.sc-lbl.wu-lbl{color:var(--gold2)}
 .sc-wt{font-size:10px;color:var(--gold);line-height:1}
 .sc-wt.empty{color:var(--border2);font-size:13px}
 .sc-pr-ring{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold)}
@@ -161,6 +161,42 @@ body{font-family:'Courier New',monospace;color:var(--txt)}
 .wu-time-input{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:100;color:var(--gold);background:transparent;border:none;border-bottom:0.5px solid var(--gold);width:58px;text-align:center;letter-spacing:2px;outline:none;-webkit-appearance:none}
 .wu-done-btn{font-family:'Courier New',monospace;font-size:7px;color:var(--gold2);border:0.5px solid var(--gold);background:var(--gold4);border-radius:2px;padding:3px 7px;cursor:pointer;-webkit-appearance:none;margin-left:5px}
 
+/* v6.2 NANO WARM-UP + WARM-UP LADDER */
+.nw-main{width:100%;border-radius:6px;padding:12px;text-align:left;cursor:pointer;border:1px solid var(--gold);background:#1a1400;color:var(--gold);font-family:'Courier New',monospace;font-size:14px;font-weight:700;letter-spacing:1.5px;-webkit-appearance:none}
+.nw-main span{display:block;font-size:11px;font-weight:400;letter-spacing:.3px;color:var(--gold2);margin-top:3px}
+.nw-skip{display:block;margin:7px auto 0;background:none;border:none;color:#999;font-family:'Courier New',monospace;font-size:11px;padding:5px 14px;cursor:pointer}
+.nw-screen{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.nw-hdr{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 16px 10px;border-bottom:.5px solid #222}
+.nw-t{font-family:'Courier New',monospace;font-size:15px;font-weight:700;letter-spacing:2px;color:var(--gold)}
+.nw-pos{font-family:'Courier New',monospace;font-size:12px;color:#6fa8dc;margin-top:4px}
+.nw-clock{font-family:'DSEG7',monospace;font-size:26px;color:var(--gold)}
+.nw-body{flex:1;overflow-y:auto;padding:10px 12px;min-height:0;-webkit-overflow-scrolling:touch}
+.nw-row{display:flex;gap:11px;padding:12px 11px;margin-bottom:8px;border:1px solid #2c2c2c;border-radius:8px;background:#0d0d0d;align-items:flex-start}
+.nw-row.ok{border-color:#1f5c2a;background:#08140a}
+.nw-tick{flex:0 0 38px;height:38px;border-radius:8px;border:1.5px solid var(--gold2);background:none;color:#4fd06a;font-size:21px;line-height:1;cursor:pointer;-webkit-appearance:none}
+.nw-row.ok .nw-tick{border-color:#2f8a41;background:#0e2a14}
+.nw-mid{flex:1;min-width:0}
+.nw-n{font-size:15px;color:#eee;font-weight:600}
+.nw-d{font-size:19px;color:var(--gold);font-weight:700;margin:3px 0}
+.nw-c{font-size:12px;color:#a0a0a0;line-height:1.4}
+.nw-x{margin-top:7px;font-size:12px;border:1px solid #444;border-radius:5px;background:none;color:#bbb;padding:5px 9px;cursor:pointer;-webkit-appearance:none}
+.nw-x.on{border-color:var(--gold2);color:var(--gold)}
+.nw-kg{display:flex;align-items:center;gap:5px;margin-top:7px}
+.nw-kg button,.wl-kg button{width:34px;height:34px;border-radius:6px;border:1px solid #444;background:#141414;color:var(--gold);font-size:18px;cursor:pointer;-webkit-appearance:none}
+.nw-kg b{min-width:66px;text-align:center;font-size:15px;color:#eee}
+.nw-foot{padding:10px 14px calc(18px + env(safe-area-inset-bottom,0px));border-top:.5px solid #222}
+.nw-done{width:100%;padding:15px;border-radius:8px;border:1px solid var(--gold);background:#1a1400;color:var(--gold);font-family:'Courier New',monospace;font-size:13px;font-weight:700;letter-spacing:2px;cursor:pointer;-webkit-appearance:none}
+.wl-row{display:flex;align-items:center;gap:10px;padding:9px;margin-bottom:7px;border:1px solid #2c2c2c;border-radius:8px;background:#0d0d0d}
+.wl-row.ok{border-color:#1f5c2a;background:#08140a}
+.wl-row.ok .nw-tick{border-color:#2f8a41;background:#0e2a14}
+.wl-mid{flex:1;min-width:0}
+.wl-w{font-size:17px;font-weight:700;color:#eee}.wl-w em{font-style:normal;color:var(--gold);font-size:20px;margin-left:5px}
+.wl-s{font-size:12px;color:#a0a0a0;margin-top:2px}
+.wl-kg{display:flex;gap:5px}
+.wl-help{font-size:12px;color:#a0a0a0;margin:2px 0 9px;line-height:1.4}
+.ci-where{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ci-where button{font-size:12px;border:1px solid #444;border-radius:5px;background:none;color:#bbb;padding:6px 9px;cursor:pointer;-webkit-appearance:none}
+.ci-where button.on{border-color:var(--gold);color:var(--gold);background:#1a1400}
 /* WARMUP TIMER */
 .wt-screen{flex:1;display:flex;flex-direction:column;background:var(--bg);min-height:0}
 .wt-hdr{padding:12px 18px 8px;border-bottom:0.5px solid #141414;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
@@ -586,6 +622,7 @@ body{font-family:'Courier New',monospace;color:var(--txt)}
 /* v6.0: Nano hints, bar check, guide */
 .nh1{margin:2px 8px 6px 20px;font-size:11px;letter-spacing:0.5px;color:#c9b3ea}
 .nh1.sm{margin:0 0 10px;font-size:13px}
+.nh1.dial{color:var(--txt2)}.nh1.dial b{color:var(--gold);font-size:13px}.nh1.sm.dial{margin:8px 0 0}#rest-next-content .nh1.dial{margin:4px 0}
 .plus-row{display:flex;align-items:center;gap:8px;margin-top:8px}
 .plus-row button{font-family:inherit;font-size:16px;width:40px;height:34px;border-radius:5px;border:0.5px solid var(--border2);background:var(--bg);color:var(--txt);-webkit-appearance:none}
 .plus-v{font-size:22px;color:var(--gold);min-width:56px;text-align:center}
@@ -709,6 +746,7 @@ body{font-family:'Courier New',monospace;color:var(--txt)}
       <div class="target-line" id="modal-target"></div>
       <div class="var-row" id="modal-var" style="display:none"></div>
       <div class="wu-suggest" id="modal-wu" style="display:none"></div>
+      <div id="modal-ladder" style="display:none"></div>
       <div id="wt-section">
         <div class="m-lbl" id="wt-lbl">WEIGHT</div>
         <div class="wt-wrap">
@@ -790,6 +828,12 @@ body{font-family:'Courier New',monospace;color:var(--txt)}
   </div>
 </div>
 
+<!-- v6.2 NANO WARM-UP -->
+<div class="screen" id="screen-nwarm"><div class="nw-screen">
+  <div class="nw-hdr"><div><div class="nw-t">WARM-UP</div><div class="nw-pos" id="nw-pos"></div></div><div class="nw-clock" id="nw-clock">00:00</div></div>
+  <div class="nw-body" id="nw-body"></div>
+  <div class="nw-foot"><button class="nw-done" id="nw-done" onclick="finishNWarm()">DONE</button></div>
+</div></div>
 <!-- WARMUP TIMER -->
 <div class="screen" id="screen-warmup-timer">
   <div class="wt-screen">
@@ -928,12 +972,12 @@ const NAME2ID={"Bench Press":"bench_bd","Paused Bench Press":"bench_bd_pause","N
 const NPOS_ORDER=['high','shoulder','hip','low'];
 const NPOS={high:{n:'HIGH',cm:190},shoulder:{n:'SHOULDER',cm:140},hip:{n:'HIP',cm:75},low:{n:'LOW',cm:20}};
 const NANO_KG=(()=>{const a=[];for(let v=3.5;v<10;v+=0.5)a.push(v);for(let v=10;v<=100;v++)a.push(v);return a;})(); // 0.5 kg steps to 10, then 1 kg
-const NANO_MODES=[{k:'std',l:'STANDARD'},{k:'ecc',l:'ECCENTRIC'},{k:'chain',l:'CHAIN'}];
+const NANO_MODES=[{k:'std',l:'STANDARD'},{k:'ecc',l:'ECCENTRIC'},{k:'chain',l:'CHAIN'},{k:'inv',l:'INVERSE'}]; // v6.3: inverse chains (Nano update, Dec 2026) = heaviest with the cable in, lighter as you pull
 const NANO_MODE_FIRST=0.8; // first eccentric / chain set: ~80% of the standard weight
 // One entry per exercise: position, one-arm or not, cue, and its attachments [id, label, short, options] (first = default).
 // options: two = both hands (about double the load) · one = one arm although the exercise is two-handed.
 const NANO_DEF=[
-  {id:'nfam_row1',n:'Nano one-arm row',pos:'hip',side:1,strap:1,cue:'Sit on the flat bench facing the Nano. Pull to your lower ribs, elbow close; let the shoulder reach forward every rep.',
+  {id:'nfam_row1',mode:'inv',n:'Nano one-arm row',pos:'hip',side:1,strap:1,cue:'Sit on the flat bench facing the Nano. Pull to your lower ribs, elbow close; let the shoulder reach forward every rep.',
    v:[['nano_row_dh','D-HANDLE','D'],['nano_row_rot8','RO-T8','R']]},
   {id:'nfam_lat',n:'Nano cable lateral',pos:'hip',side:1,cue:'Stand side-on, working arm away from the Nano, cable in front of you. Lift out to shoulder height, elbow leads.',
    v:[['nano_lat_cuff','ANKLE CUFF','C'],['nano_lat_dh','D-HANDLE','D'],['nano_lat_ecl','ECLIPSE','E']]},
@@ -949,11 +993,11 @@ const NANO_DEF=[
    v:[['nano_press_kaz','KAZ','K'],['nano_press_dh','D-HANDLE','D']]},
   {id:'nfam_pd',mode:'ecc',n:'Nano pulldown',pos:'high',strap:1,cue:'Sit on the flat bench close to the rack, feet flat, lean back slightly. Elbows down to your ribs.',
    v:[['nano_pd_rbar','RO-T8 · SHORT BAR','B'],['nano_pd_rot8','RO-T8 · ONE ARM','R',{one:1}],['nano_pd_mag','MAG','M'],['nano_pd_spreader','SPREADER','S']]},
-  {id:'nfam_hr',n:'Nano high row',pos:'shoulder',strap:1,cue:'Sit on the flat bench facing the Nano. Pull to your upper chest, elbows out and back.',
+  {id:'nfam_hr',mode:'inv',n:'Nano high row',pos:'shoulder',strap:1,cue:'Sit on the flat bench facing the Nano. Pull to your upper chest, elbows out and back.',
    v:[['nano_hr_spreader','SPREADER','S'],['nano_hr_mag','MAG','M'],['nano_hr_rot8','RO-T8 · ONE ARM','R',{one:1}]]},
   {id:'nfam_push',mode:'chain',n:'Nano pushdown',pos:'high',cue:'Face the Nano, elbows at your sides. Straighten fully, slow on the way up.',
    v:[['nano_push_ergo','ERGO HANDLES','G'],['nano_push_atlas','ATLAS BAR','A'],['nano_push_rope','ROPE','R'],['nano_push_ecl','ECLIPSE · ONE ARM','E',{one:1}]]},
-  {id:'nfam_rear',n:'Nano one-arm rear-delt fly',pos:'shoulder',side:1,cue:'Stand side-on, far arm across your body. Sweep out and back with a long arm; stop before the shoulder blade pulls in.',
+  {id:'nfam_rear',mode:'inv',n:'Nano one-arm rear-delt fly',pos:'shoulder',side:1,cue:'Stand side-on, far arm across your body. Sweep out and back with a long arm; stop before the shoulder blade pulls in.',
    v:[['nano_rear_ecl','ECLIPSE','E'],['nano_rear_cuff','ANKLE CUFF','C'],['nano_rear_dh','D-HANDLE','D']]},
   {id:'nfam_fly',n:'Nano one-arm chest fly',pos:'shoulder',side:1,cue:'Stand side-on, working arm nearest the Nano, soft elbow. Sweep across to the middle of your chest.',
    v:[['nano_fly_dh','D-HANDLE','D'],['nano_fly_kaz','KAZ','K'],['nano_fly_ecl','ECLIPSE','E']]},
@@ -973,7 +1017,7 @@ NANO_DEF.forEach(d=>{
     o=o||{};const base={loc:'H',eq:'nano',nano:1,su:{a:d.pos},famId:d.id};
     if((d.side&&!o.two)||o.one)base.side=1;if(o.two)base.two=1;
     EX[id]=Object.assign({n:`${d.n} — ${vl.toLowerCase()}`,vl,vs},base);
-    [['ecc','eccentric','e'],['chain','chain','c']].forEach(([m,l,c])=>{EX[id+'~'+m]=Object.assign({n:`${d.n} — ${vl.toLowerCase()} · ${l}`,vl:`${vl} · ${l.toUpperCase()}`,vs:vs+c},base);});
+    [['ecc','eccentric','e'],['chain','chain','c'],['inv','inverse','i']].forEach(([m,l,c])=>{EX[id+'~'+m]=Object.assign({n:`${d.n} — ${vl.toLowerCase()} · ${l}`,vl:`${vl} · ${l.toUpperCase()}`,vs:vs+c},base);});
   });
 });
 // ═══ v6.0: THE NANO WEEK (agreed 17 Dec 2026) ════════════════════════════════
@@ -1020,7 +1064,7 @@ const SSB_WEDGE_FROM='2026-09-18'; // SSB logs on/after this date were on the AT
 // ═══════════════════════════════════════════════════════════════════════════
 // GYM v4 — Winter 2026 · core + variation · home + warehouse · Zwift-aware
 // ═══════════════════════════════════════════════════════════════════════════
-const APP_VERSION='6.1';
+const APP_VERSION='6.3';
 const PROXY='https://notion-proxy.vic-prado.workers.dev';
 const RIDES_DB_DEFAULT='2419668731db4db9a6a5bfa8d06b74b4'; // Notion "Cycling Rides" database
 const REST_PRESETS=[60,90,120,180];
@@ -1541,7 +1585,7 @@ let S={
   restEnabled:true,restPreset:90,rides:null,ridesAt:0,ridesErr:null,sessionDates:{},
   // active session (persisted to gym_active while running)
   day:null,week:null,wk:null,sessLoc:null,exercises:[],sessionStart:null,warmupStart:null,warmupType:null,warmupDismissed:false,
-  warmupElapsed:0,warmupEditing:false,midNotes:'',adjust:[],prSnap:{},e1Start:{},ended:false,
+  warmupElapsed:0,warmupEditing:false,nw:{},midNotes:'',adjust:[],prSnap:{},e1Start:{},ended:false,
   // transient
   sessionTimerInt:null,restTimerInt:null,restEnd:0,restTotal:90,restCurrentExIdx:null,restCurrentSetIdx:null,restBeeped:false,
   modal:{ei:null,si:null},currentKg:0,currentReps:0,currentRpe:null,holdInt:null,holdTO:null,
@@ -1560,7 +1604,7 @@ function saveData(){
   ls('gym_session_dates',JSON.stringify(S.sessionDates));
 }
 function saveSettings(){ls('gym_settings',JSON.stringify(SET));for(const k in _vwCache)delete _vwCache[k];}
-const ACTIVE_KEYS=['day','week','wk','sessLoc','exercises','sessionStart','warmupStart','warmupType','warmupDismissed','warmupElapsed','midNotes','adjust','prSnap','e1Start','fb','calApplied'];
+const ACTIVE_KEYS=['day','week','wk','sessLoc','exercises','sessionStart','warmupStart','warmupType','warmupDismissed','warmupElapsed','nw','midNotes','adjust','prSnap','e1Start','fb','calApplied'];
 function saveActive(){
   if(!S.day||S.ended){clearActive();return;}
   if(S.previewing)return;
@@ -2090,6 +2134,13 @@ function fixV61(){
   });
   const vl=lsJSON('gym_varlast',{});out.varlast=Object.assign({},vl);Object.keys(vl).forEach(k=>{if(EX[k]&&EX[k].nano)delete vl[k];});ls('gym_varlast',JSON.stringify(vl));
   saveData();ls('gym_fix_v61',JSON.stringify(Object.assign({at:new Date().toISOString()},out)));
+}
+// v6.3 one-time (V), 21 Dec 2026: rows and rear-delt fly start in inverse chains. The attachment you last used is kept; so is the old memory (gym_fix_v63).
+function fixV63(){
+  if(ls('gym_fix_v63')||localISO()<'2026-12-21')return;
+  const vl=lsJSON('gym_varlast',{});const out={at:new Date().toISOString(),varlast:{}};
+  ['nfam_row1','nfam_hr','nfam_rear'].forEach(k=>{if(vl[k]&&EX[withMode(vl[k],'inv')]){out.varlast[k]=vl[k];vl[k]=withMode(vl[k],'inv');}});
+  ls('gym_varlast',JSON.stringify(vl));ls('gym_fix_v63',JSON.stringify(out));
 }
 function fixOffsetV52(){
   if(ls('gym_fix_v52off'))return;
@@ -2702,8 +2753,7 @@ function suggestFor(ex,si){
   if(ol&&!ol.reps)return{v:ol.next,why:ol.msg||`↑ progression (+${Math.round(ol.pct*100)}%)`,ol};
   const ws=lastWork(K);
   if(ws.length){const s=ws[Math.min(wi,ws.length-1)];if(sIn(s)!=null)return{v:snapW(eq,sIn(s)),why:(ex.noProg?'same as last time (deload/peak)':'last session')+(baseSkipped(K)?' before deload':'')+(ex.fam?' · '+varLabel(K).toLowerCase():'')};}
-  if((EX[ex.exId]||{}).nano){const sib=['','~chain','~ecc'].map(m=>baseVar(K)+m).filter(k=>k!==K&&EX[k]).flatMap(k=>lastWork(k)); // v6.1: first time in a mode → this attachment's other modes
-    const top=sib.length?Math.max(...sib.map(x=>sIn(x)||0)):0;if(top>0)return{v:snapW(eq,top,'down'),why:`first time in this mode · your last ${fmtDisp(top)} kg — adjust by feel`};}
+  if((EX[ex.exId]||{}).nano){const m1=firstInMode(eq,K);if(m1)return m1;} // v6.1: first time in a mode → this attachment's other modes
   const ff=FIRST_FROM[ex.exId]; // v5.6: no history yet → start from a related exercise
   if(ff&&!lastEntry(K)){const w2=lastWork(ff.id);const top=w2.length?Math.max(...w2.map(x=>sIn(x)||0)):0;
     if(top>0)return{v:snapW(eq,top*ff.f,'down'),why:`first time · ~${Math.round(ff.f*100)}% of your ${ff.lbl} (${fmtDisp(top)} kg) — adjust by RPE`};}
@@ -2723,6 +2773,14 @@ function rampSet(ex,wi){return accMode(ex)==='ramp'&&wi===0&&workingSets(ex).len
 // the top sets of a logged list: every set at the heaviest weight
 function topSetsOf(ws){if(!ws.length)return[];const top=Math.max(...ws.map(s=>sIn(s)||0));return ws.filter(s=>Math.abs((sIn(s)||0)-top)<1e-9);}
 // today's top-set (ramp) or every-set (straight) weight for an accessory
+// v6.3: first set in a mode starts from this attachment's other modes. Inverse chains ≈ 10% more than the other modes, because the load falls through the rep.
+const INV_UP=1.1;
+function firstInMode(eq,K){
+  const sib=NANO_MODES.map(m=>withMode(K,m.k)).filter(k=>k!==K&&EX[k]).flatMap(k=>lastWork(k).filter(x=>sIn(x)!=null).map(x=>({raw:sIn(x),v:sIn(x)/(modeOf(k)==='inv'?INV_UP:1),m:modeOf(k)})));
+  if(!sib.length)return null;const b=sib.reduce((a,x)=>x.v>a.v?x:a);if(!(b.v>0))return null;
+  const inv=modeOf(K)==='inv';
+  return{v:inv?snapW(eq,b.v*INV_UP):b.m==='inv'?snapW(eq,b.v):snapW(eq,b.v,'down'),why:`first time in this mode · ${inv?'about 10% over ':''}your last ${fmtDisp(b.raw)} kg${b.m==='inv'?' inverse':''} — adjust by feel`};
+}
 function accTarget(ex,si){
   const eq=exEq(ex);const K=setKey(ex,si);const rx=ex.rx||{};
   const rs=restartW(K);if(rs)return{v:snapW(eq,rs.v),onTarget:true,why:rs.why}; // v6.0
@@ -2743,8 +2801,7 @@ function accTarget(ex,si){
     return{v:pv,why:'B2 plan target'};
   }
   if(last)return last;
-  if(true){const b=['','~chain','~ecc'].map(m=>baseVar(K)+m).filter(k=>k!==K).flatMap(k=>lastWork(k)); // v6.1: first time in a mode → from the other modes of this attachmentconst top=b.length?Math.max(...b.map(x=>sIn(x)||0)):0; // v6.0
-    if(top>0)return{v:snapW(eq,top,'down'),why:`first time in this mode · same base as your last ${fmtDisp(top)} kg — adjust by feel`};}
+  if((EX[ex.exId]||{}).nano){const m1=firstInMode(eq,K);if(m1)return m1;} // v6.3: was swallowed by a comment in v6.1, so set 1 was not lighter
   const ff=FIRST_FROM[ex.exId];
   if(ff&&!lastEntry(K)){const w2=lastWork(ff.id);const top=w2.length?Math.max(...w2.map(x=>sIn(x)||0)):0;
     if(top>0)return{v:snapW(eq,top*ff.f,'down'),why:`first time · ~${Math.round(ff.f*100)}% of your ${ff.lbl} (${fmtDisp(top)} kg) — adjust by RPE`};}
@@ -2792,7 +2849,7 @@ function beginSession(key,opts){
   const legacy=isLegacyKey(key);
   const today=localISO();const wk=weekInfo(today);
   const rd=legacy?{adj:{},warn:[]}:readiness(key);
-  Object.assign(S,{day:key,week:legacy?null:wk.w,wk:legacy?null:wk,ended:false,previewing:true,warmupType:null,warmupStart:null,warmupElapsed:0,warmupDismissed:false,warmupEditing:false,midNotes:'',sessionType:'GYM',
+  Object.assign(S,{day:key,week:legacy?null:wk.w,wk:legacy?null:wk,ended:false,previewing:true,warmupType:null,warmupStart:null,warmupElapsed:0,warmupDismissed:false,warmupEditing:false,nw:{},midNotes:'',sessionType:'GYM',
     adjust:rd.warn.slice(),prSnap:JSON.parse(JSON.stringify(S.prs)),e1Start:{bench:e1Cur('bench'),ssb_w:e1Cur('ssb_w'),ssb_pause:e1Cur('ssb_pause')},calApplied:{},sessionStart:null});
   if(legacy){S.sessLoc='W';S.exercises=sessionDef(key).ex.map(makeLegacyExercise);}
   else{
@@ -2840,11 +2897,56 @@ function tickSession(){
   if(el)el.textContent=txt;if(rel)rel.textContent=txt;
   if(S.warmupStart&&!S.warmupDismissed){const wt=document.getElementById('warmup-strip-time');if(wt)wt.textContent=mmss((Date.now()-S.warmupStart)/1000);}
   if(document.getElementById('screen-warmup-timer').classList.contains('active'))updateWarmupTimerUI();
+  nwClock();
 }
 function warmupOptions(){
   if(SET.simple)return S.sessLoc==='W'?['バイク 5分','バンド','ストレッチ']:['バンド','ストレッチ','なわとび'];
-  return S.sessLoc==='W'?['BIKE (COMMUTE)','CYCLE','BANDS']:['KICKR SPIN','BANDS'];
+  return [];
 }
+// ─── v6.2: ONE WARM-UP FOR EVERY DAY (Nano at home, functional trainer at the warehouse) ──────
+// One height (HIP), one handle, standard mode. Kg here never reaches history, PRs, volume or e1RM.
+const NWARM=[
+  {id:'row',n:'Squat-to-row',r:10,kg:10,c:'Face the cable. Squat as it pulls your arm forward, stand up and row.'},
+  {id:'er',n:'Half-kneeling external rotation',r:12,kg:3.5,extra:1,c:'Side-on, working arm furthest from the cable. Elbow at your ribs, turn the forearm out.'},
+  {id:'raise',n:'Diagonal raise',r:8,kg:3.5,c:'Side-on. From the opposite hip, up and out to overhead, thumb up. Stop before any tweak.'},
+  {id:'press',n:'Reaching press',r:10,kg:5,c:'Face away. Elbow starts beside you, not behind. Press, then reach a little further.',not:['SAT']},
+  {id:'pallof',n:'Half-kneeling Pallof press',r:8,kg:10,c:"Side-on, handle at your breastbone. Press straight out and don't let it turn you.",only:['SAT']}
+];
+function nwMoves(){return NWARM.filter(m=>(!m.only||m.only.includes(S.day))&&!(m.not&&m.not.includes(S.day)));}
+function nwKey(id){return (S.sessLoc==='W'?'W:':'')+id;}
+function nwKg(m){const v=lsJSON('gym_nwarm',{})[nwKey(m.id)];return v!=null?v:(S.sessLoc==='W'?Math.max(5,Math.round(m.kg/5)*5):m.kg);}
+function nwExtra(){const v=lsJSON('gym_nwarm',{}).extraL;return v==null?true:!!v;} // extra left set of external rotation (Dec 2026 shoulder)
+function nwSave(k,v){const o=lsJSON('gym_nwarm',{});o[k]=v;ls('gym_nwarm',JSON.stringify(o));renderNWarm();}
+function nwAdj(id,d){const m=NWARM.find(x=>x.id===id);const c=nwKg(m);let v;
+  if(S.sessLoc==='W')v=Math.max(5,c+5*d);else{const st=(d>0?c>=10:c>10)?1:0.5;v=Math.max(3.5,Math.round((c+st*d)*2)/2);}
+  nwSave(nwKey(id),v);}
+function nwTick(id){S.nw[id]=!S.nw[id];saveActive();renderNWarm();}
+function openNWarm(){if(S.previewing)startLive();S.warmupType=S.sessLoc==='W'?'FT WARM-UP':'NANO WARM-UP';if(!S.warmupStart&&!S.warmupDismissed)S.warmupStart=Date.now();saveActive();renderNWarm();show('nwarm');}
+function nwClock(){const e=document.getElementById('nw-clock');if(e)e.textContent=mmss(S.warmupStart?(Date.now()-S.warmupStart)/1000:(S.warmupElapsed||0));}
+function renderNWarm(){
+  document.getElementById('nw-pos').textContent=(S.sessLoc==='W'?'FUNCTIONAL TRAINER':'NANO')+' → HIP · D-HANDLE · STANDARD';
+  const ms=nwMoves();
+  document.getElementById('nw-body').innerHTML=ms.map(m=>`<div class="nw-row${S.nw[m.id]?' ok':''}"><button class="nw-tick" onclick="nwTick('${m.id}')" aria-label="done">${S.nw[m.id]?'✓':''}</button><div class="nw-mid"><div class="nw-n">${escHtml(m.n)}</div><div class="nw-d">${m.r} each side</div><div class="nw-c">${escHtml(m.c)}</div>${m.extra?`<button class="nw-x${nwExtra()?' on':''}" onclick="nwSave('extraL',${!nwExtra()})">${nwExtra()?'✓ ':''}+ ${m.r} more on the left</button>`:''}</div><div class="nw-kg" style="flex-direction:column"><button onclick="nwAdj('${m.id}',1)">+</button><b>${fmtDisp(nwKg(m))} kg</b><button onclick="nwAdj('${m.id}',-1)">−</button></div></div>`).join('');
+  const n=ms.filter(m=>S.nw[m.id]).length;document.getElementById('nw-done').textContent=n===0?`ALL ${ms.length} DONE`:n===ms.length?'DONE':`FINISH · ${n} OF ${ms.length} DONE`;nwClock();
+}
+function finishNWarm(){const ms=nwMoves();if(!ms.some(m=>S.nw[m.id]))ms.forEach(m=>S.nw[m.id]=true);stopWarmup();}
+function skipNWarm(){if(S.previewing)startLive();S.warmupType='SKIPPED';S.warmupStart=null;S.warmupElapsed=0;S.nw={};S.warmupDismissed=true;saveActive();renderSession();}
+function redoNWarm(){const sk=S.warmupType==='SKIPPED';S.warmupDismissed=false;S.warmupType=null;S.warmupStart=null;if(sk){S.warmupElapsed=0;saveActive();renderSession();return;}
+  S.warmupStart=Date.now()-(S.warmupElapsed||0)*1000;openNWarm();} // reopen: the clock carries on
+function nwText(){const ms=nwMoves();const d=ms.filter(m=>S.nw[m.id]);if(S.warmupType==='SKIPPED'||!d.length)return '';
+  return ` · ${d.length}/${ms.length} moves · `+ms.map(m=>`${m.n.replace('Half-kneeling ','').toLowerCase()} ${S.nw[m.id]?fmtDisp(nwKg(m))+' kg'+(m.extra&&nwExtra()?' (+1 left)':''):'skipped'}`).join(' · ');}
+// ─── v6.2: WARM-UP LADDER, one tick per step (stored on the WU set as .ladder) ───────────────
+function ladderOf(ex,set){if(set.ladder)return set.ladder;const w=wuSteps(ex);return w?w.steps.map(x=>({v:x.v,r:x.r,bar:!!x.bar,ok:false})):null;}
+function ladderTick(i){const {ei,si}=S.modal;const ex=S.exercises[ei];const set=ex.sets[si];const l=ladderOf(ex,set);l[i].ok=!l[i].ok;set.ladder=l;if(S.previewing)startLive();saveActive();renderLadder();}
+function ladderAdj(i,d){const {ei,si}=S.modal;const ex=S.exercises[ei];const eq=exEq(ex);const set=ex.sets[si];const l=ladderOf(ex,set);const c=l[i].v;
+  let v=(eq.type==='sleeve'||eq.type==='perSide')?snapW(eq,Math.max(0,c+2.5*d),d>0?'up':'down'):stepW(eq,c,d);l[i].v=Math.max(0,v);l[i].bar=l[i].v===0;set.ladder=l;saveActive();renderLadder();}
+function renderLadder(){const {ei,si}=S.modal;const ex=S.exercises[ei];const eq=exEq(ex);const l=ladderOf(ex,ex.sets[si]);const bb=eq.type==='sleeve'||eq.type==='perSide';
+  document.getElementById('modal-ladder').innerHTML=`<div class="wl-help">Tick each step as you do it. Unticked steps are saved as skipped.</div>`+l.map((x,i)=>{
+    const main=x.bar?'Empty bar':fmtDisp(x.v)+(eq.type==='sleeve'?' /sleeve':eq.type==='perSide'?' /side':eq.type==='db'?' kg DB':' kg');
+    const pl=bb&&!x.bar?(plateBreakdown(eq.plates,x.v)||[]).join(' + '):'';
+    return `<div class="wl-row${x.ok?' ok':''}"><button class="nw-tick" onclick="ladderTick(${i})" aria-label="done">${x.ok?'✓':''}</button><div class="wl-mid"><div class="wl-w">${main}<em>× ${x.r}</em></div><div class="wl-s">${bb?fmtDisp(toTotal(eq,x.v))+' kg total':''}${pl?' · plates '+pl:''}</div></div><div class="wl-kg"><button onclick="ladderAdj(${i},-1)">−</button><button onclick="ladderAdj(${i},1)">+</button></div></div>`;}).join('');
+  const n=l.filter(x=>x.ok).length;document.getElementById('modal-log').textContent=n===0?`ALL ${l.length} DONE → TIMER`:n===l.length?'DONE → TIMER':`${n} OF ${l.length} DONE → TIMER`;}
+function ladderText(ex,s){const eq=exEq(ex);return s.ladder.map(x=>`${x.bar?'bar':fmtDisp(x.v)}×${x.r}${x.ok?'':' skipped'}`).join(', ')+(eq.type==='sleeve'?' /sleeve':eq.type==='perSide'?' /side':' kg');}
 
 // ─── LOCATION SWITCH (preview only) ─────────────────────────────────────────
 function openLocSwitch(){
@@ -2933,7 +3035,7 @@ function wuLadderText(ex){
   const w=wuSteps(ex);if(!w)return '';
   const eq=exEq(ex);
   const unit={sleeve:'per sleeve',perSide:'per side',perSideStack:'per side',db:'kg per DB'}[eq.type]||'kg';
-  return `warm-up: ${w.steps.map(s=>(s.bar?'bar':fmtDisp(s.v))+'×'+s.r).join(' → ')} (${unit}) · tap WU when done → S1 timer`;
+  return `warm-up: ${w.steps.map(s=>(s.bar?'bar':fmtDisp(s.v))+'×'+s.r).join(' → ')} (${unit}) · tap WU to tick them off`;
 }
 function wuLadder(ex){
   const t=wuLadderText(ex);if(!t)return '';
@@ -2997,12 +3099,12 @@ function nanoChecks(ex,v){
   if((EX[baseVar(v)]||{}).two)out.push('Two hands = about double the load: only once the mount has passed the 60 kg test.');
   return out;
 }
-function nanoHintHtml(ex,ei){return `<div class="nh1">${escHtml(nanoMoveTxt(ex))} · ${escHtml(attLabel(curVar(ex)))}</div>`;}
+function nanoHintHtml(ex,ei){const eq=exEq(ex);return `<div class="nh1">${escHtml(nanoMoveTxt(ex))} · ${escHtml(attLabel(curVar(ex)))}</div>`+dialFor(ex,ex.sets.findIndex(s=>s.kind!=='wu'&&!isLogged(eq,s)));}
 function nanoHintModal(ex,set){if(!nanoPos(ex))return '';return `<div class="nh1 sm">${escHtml(nanoMoveTxt(ex))} · ${escHtml(attLabel(set.v))}</div>`;}
 // rest screen: what to set up for the next exercise
 function nextSetupHtml(ex,si,isNew){
   const v=ex.fam?(ex.sets[si].v||curVar(ex)):null;
-  if(nanoPos(ex))return isNew?`<div class="rest-setup">${escHtml(nanoMoveTxt(ex))} · ${escHtml(attLabel(v))}</div>`:'';
+  if(nanoPos(ex))return (isNew?`<div class="rest-setup">${escHtml(nanoMoveTxt(ex))} · ${escHtml(attLabel(v))}</div>`:'')+dialFor(ex,si);
   const eq=exEq(ex);return isNew&&eq.type==='sleeve'?`<div class="rest-setup" style="color:var(--gold)">Bar: ${escHtml(barName(eq))}</div>`:'';
 }
 // ─── v6.0: WHICH BAR IS IT? ─────────────────────────────────────────────────
@@ -3041,7 +3143,7 @@ function renderNanoGuide(){
     <h3>WEIGHT STARTS TOO EARLY?</h3>
     <ul><li>Look on the Nano's weight screen for "Safety Start" or "Set Cable Length" (other Speediance machines have it; not confirmed for the Nano).</li><li>Otherwise clip a load-rated strap or sling between the cable and the handle. Pick a length that goes tight 5–10 cm before your full stretch.</li></ul>
     <h3>MODES</h3>
-    <ul><li><b>Standard:</b> use this for everything until the end of January.</li><li><b>Eccentric:</b> heavier on the way back. Start at about 80% of your standard weight.</li><li><b>Chain:</b> gets heavier as you pull.</li><li>Pick the mode in the set window. Each mode keeps its own history.</li></ul>
+    <ul><li><b>Standard:</b> the same weight all the way. Laterals, straight-arm pulldown, curl, Pallof press, the warm-up.</li><li><b>Chain (+25%):</b> heavier as you pull. For moves that are strongest at the end: standing press, pushdown.</li><li><b>Eccentric (+20%; overhead extension and leg curl +30% from 4 Jan):</b> heavier on the way back. Lower for 2–3 seconds.</li><li><b>Inverse (−40%):</b> heaviest at the start, lighter as you pull. For moves that are weakest at the finish: rows, rear-delt fly. Also fine on pulldowns, leg curls and curls. Main weight about 10% higher than in the other modes. If the finish feels too easy, make the − number smaller first.</li><li><b>Not inverse:</b> presses and chest flys (heaviest with the arm furthest back), and anything under about 6 kg (the Nano stops at 3.5 kg).</li><li>The Nano keeps the last second weight you set, so check it against SET ON THE NANO each time you change exercise.</li><li>Speediance publishes no default second weights; these are our starting points. Each mode keeps its own history.</li></ul>
     <h3>EXERCISES</h3>`+NPOS_ORDER.map(p=>lst(p).map(d=>`<div class="ng-x"><b>${escHtml(short(d))}</b> · ${NPOS[p].n}<span>${escHtml(d.cue)}</span><span>${escHtml(d.v.map(x=>x[1].toLowerCase()).join(', '))}</span></div>`).join('')).join('')+`
     <h3>ATTACHMENTS</h3>
     <ul><li><b>Atlas bar:</b> curls, pushdowns, straight-arm pulldowns. Pads above the wrist bone. Load rating unknown, so keep to 10+ reps.</li><li><b>Eclipse grip:</b> rear delts, flys, laterals. Not for heavy rows or pulldowns: it loads the little-finger side of the wrist.</li><li><b>Ergo handles:</b> overhead extensions and pushdowns. Clip both to one carabiner for two hands.</li><li><b>RO-T8:</b> pulldowns and rows; kindest to the wrist.</li><li><b>Ankle cuff:</b> laterals (above the wrist bone) and leg curls.</li></ul>`;
@@ -3107,12 +3209,13 @@ function renderSession(){
   if(!SET.simple&&!isLegacyKey(S.day)){const cw=changeoverWarn();if(cw.length)html+=`<div class="setup-warn">⇄ SETUP CHANGES<br>${cw.map(escHtml).join('<br>')}</div>`;}
   if(!S.warmupDismissed){
     const opts=warmupOptions();
-    html+=`<div class="warmup-card"><div class="warmup-inner"><div class="warmup-lbl">${SET.simple?'ウォームアップ':'WARMUP'}</div><div class="warmup-opts">`;
+    if(!SET.simple)html+=`<div class="warmup-card"><div class="warmup-inner"><button class="nw-main" onclick="openNWarm()">${S.warmupType?'▶ BACK TO WARM-UP':'WARM-UP'}<span>${S.sessLoc==='W'?'functional trainer':'Nano'} at hip height · 4 moves · about 6 min</span></button><button class="nw-skip" onclick="skipNWarm()">skip it today</button></div></div>`;
+    else html+=`<div class="warmup-card"><div class="warmup-inner"><div class="warmup-lbl">${SET.simple?'ウォームアップ':'WARMUP'}</div><div class="warmup-opts">`;
     opts.forEach(o=>{html+=`<button class="warmup-opt ${S.warmupType===o?'won':'woff'}" onclick="selectWarmup('${o}')">${S.warmupType===o?o+' ▶':o}</button>`;});
     html+=`</div>${S.warmupType?`<div style="font-size:9px;color:var(--gold3);text-align:center;margin-top:5px">tap to return to timer</div>`:''}</div></div>`;
   }else{
     const timeStr=mmss(S.warmupElapsed||0);
-    html+=`<div class="warmup-card dismissed"><div class="warmup-strip"><div class="warmup-strip-lbl">${escHtml(S.warmupType||'WARMUP')} ✓</div><div style="display:flex;align-items:center">
+    html+=`<div class="warmup-card dismissed"><div class="warmup-strip"><div class="warmup-strip-lbl"${SET.simple?'':' style="font-size:12px" onclick="redoNWarm()"'}>${S.warmupType==='SKIPPED'?'WARM-UP SKIPPED · tap to undo':escHtml(S.warmupType||'WARMUP')+' ✓'}</div><div style="display:${S.warmupType==='SKIPPED'?'none':'flex'};align-items:center">
       ${S.warmupEditing?`<input class="wu-time-input" id="wu-time-input" type="text" inputmode="numeric" value="${timeStr}" maxlength="5"><button class="wu-done-btn" onclick="confirmWarmupEdit()">done</button>`
       :`<div class="warmup-strip-time" id="warmup-strip-time">${timeStr}</div><button class="wu-edit-btn" onclick="startWarmupEdit()">edit</button>`}</div></div></div>`;
   }
@@ -3182,13 +3285,13 @@ function renderSession(){
         if(logged)cls+=pr?' pr-chip':' logged';else if(si===nextEmpty)cls+=' active-chip';
         html+=`<div class="${cls}" onclick="openModal(${ei},${si})"><div class="sc-lbl${s.kind==='wu'?' wu-lbl':''}">${setLabel(ex,si)}${ex.fam&&s.v?'<span class="sc-v">'+escHtml(varShort(s.v))+'</span>':''}</div>`;
         if(logged){
-          const main=eq.type==='none'?s.reps+(s.unit==='sec'?'s':''):fmtDisp(s.in)+(s.plus?'+'+fmtDisp(s.plus):'');
+          const main=eq.type==='none'?s.reps+(s.unit==='sec'?'s':''):fmtDisp(s.in)+plusTxt(s.plus);
           html+=pr?`<div class="sc-wt"><div class="sc-pr-ring" style="font-size:9px">${main}</div></div>`:`<div class="sc-wt">${main}</div>`;
-          html+=`<div class="sc-rpe${rpeOver(setTarget(ex,s),s.rpe)?' over':''}">${s.kind==='wu'?'—':(eq.type==='none'?'':'×'+(s.reps??'?')+(s.rpe!=null?' R'+s.rpe:''))}</div>`;
+          html+=`<div class="sc-rpe${rpeOver(setTarget(ex,s),s.rpe)?' over':''}">${s.kind==='wu'?(s.ladder?s.ladder.filter(x=>x.ok).length+'/'+s.ladder.length:'—'):(eq.type==='none'?'':'×'+(s.reps??'?')+(s.rpe!=null?' R'+s.rpe:''))}</div>`;
         }else{
           const sg=suggestFor(ex,si);
           const tc=SET.simple?null:setTarget(ex,s);
-          html+=`<div class="sc-wt empty">·</div><div class="sc-ghost">${sg?fmtDisp(sg.v):''}</div>${tc?`<div class="sc-tgt${s.kind==='top'?' top':''}">${tc.txt}</div>`:''}`;
+          html+=`<div class="sc-wt empty">·</div><div class="sc-ghost">${sg?fmtDisp(sg.v)+(EXd.nano?plusTxt(plusAt(ex,si,sg.v)):''):''}</div>${tc?`<div class="sc-tgt${s.kind==='top'?' top':''}">${tc.txt}</div>`:''}`;
         }
         html+=`</div>`;
       });
@@ -3381,10 +3484,10 @@ function openModal(ei,si){
       ex.fam.filter(v=>EX[v]).map(v=>`<button class="var-o ${baseVar(set.v)===v?'von':'voff'}" onclick="setSetVar('${v}')">${escHtml(varLabel(v))}</button>`).join('')+`</div>`+
       (EX[ex.exId].nano&&!isWU?`<div class="var-lbl" style="margin-top:8px">NANO MODE · this set${isLogged(eq,set)?'':' · later sets follow'}</div><div class="var-opts">`+
         NANO_MODES.map(m=>`<button class="var-o ${modeOf(set.v)===m.k?'von':'voff'}" onclick="setSetMode('${m.k}')">${m.l}</button>`).join('')+`</div>`+
-        (modeOf(set.v)!=='std'?`<div class="plus-row"><button onclick="adjPlus(-1)">−</button><div class="plus-v" id="plus-v"></div><button onclick="adjPlus(1)">+</button><div class="plus-t" id="plus-t"></div></div>`:''):'');
+        (modeOf(set.v)!=='std'?`<div class="plus-row"><button onclick="adjPlus(-1)">−</button><div class="plus-v" id="plus-v"></div><button onclick="adjPlus(1)">+</button><div class="plus-t" id="plus-t"></div></div><div class="nh1 sm dial" id="plus-dial"></div>`:''):'');
   }else vEl.style.display='none';
   document.getElementById('modal-hint').innerHTML=SET.simple?'':nanoHintModal(ex,set); // v6.0
-  if(set.plus!=null){S.currentPlus=set.plus;S.plusMan=!!set.plusMan;}else{const pf=plusFor(ex,si);S.currentPlus=pf.v;S.plusMan=pf.man;}updatePlus();
+  if(set.plus!=null){S.currentPlus=set.plus;S.plusMan=!!set.plusMan;}else{const pf=plusFor(ex,si);S.currentPlus=pf.v||0;S.plusMan=pf.man;}updatePlus();
   document.getElementById('modal-bar').innerHTML=SET.simple?'':barCheckHtml(ex,ei); // v6.0
   const wuEl=document.getElementById('modal-wu');
   if(isCal&&S.modal.cal===1){wuEl.textContent=CAL_REMINDER;wuEl.style.display='block';}
@@ -3395,7 +3498,10 @@ function openModal(ei,si){
   cancelBtn.textContent=isCal&&S.modal.cal===1?'skip calibration (ask again in a week)':(SET.simple?'とじる':'cancel');
   cancelBtn.onclick=isCal&&S.modal.cal===1?()=>skipCal(ei,si):closeModal;
   const hasWt=eq.type!=='none';
-  document.getElementById('wt-section').style.display=hasWt?'block':'none';
+  const lad=isWU&&!SET.simple&&!!ladderOf(ex,set); // v6.2
+  document.getElementById('modal-ladder').style.display=lad?'block':'none';
+  document.getElementById('wt-section').style.display=hasWt&&!lad?'block':'none';
+  if(lad){wuEl.style.display='none';document.getElementById('modal-set').textContent='WARM-UP LADDER';renderLadder();}
   if(hasWt){
     document.getElementById('wt-lbl').textContent=SET.simple?wtLblJA(eq):({sleeve:'PLATES PER SLEEVE',perSide:'WEIGHT PER SIDE',perSideStack:'WEIGHT PER SIDE',db:'WEIGHT PER DB',stack:eq.key==='nano'?'WEIGHT ON THE NANO':'STACK WEIGHT',landmine:'PLATES ON LOADED END',bw:'ADDED WEIGHT'})[eq.type];
     document.getElementById('kg-unit').textContent=SET.simple?(eq.type==='db'?'kg（ダンベル1個）':eq.type==='perSide'||eq.type==='perSideStack'?'kg（片側）':'kg'):unitLong(eq);
@@ -3440,22 +3546,35 @@ function setSetVar(v){
   const {ei,si}=S.modal;const ex=S.exercises[ei];const set=ex.sets[si];if(!ex.fam||!EX[v])return;
   set.v=withMode(v,modeOf(set.v));saveActive();openModal(ei,si); // an unlogged set re-suggests from this variant's own history
 }
-// v6.1: chain / eccentric = the weight + an extra amount, as on the Nano's screen (6 + 9). +0 = the same weight both ways.
-const PLUS_KG=Array.from({length:61},(_,i)=>i); // whole kg, as on the Nano
-const NANO_PLUS_PCT={chain:0.25,ecc:0.20}; // automatic +kg = this share of the weight, rounded, at least +1
-function autoPlus(k,m){return Math.max(1,Math.round((k||0)*(NANO_PLUS_PCT[m]||0)));}
-// returns {v, man}: a +kg you set yourself is kept; otherwise it follows the weight
+// v6.1: chain / eccentric = the weight + an extra amount, as on the Nano's screen (6 + 9). v6.3: inverse chains = the weight − an amount (33 −13); .plus is negative.
+const NANO_PLUS_PCT={chain:0.25,ecc:0.20,inv:-0.40}; // automatic second weight = this share of the main weight, whole kg
+const ECC_30={from:'2027-01-04',ids:['nfam_ohe','nfam_lcurl']}; // v6.3 (agreed 21 Dec): these two go to +30% from Block 3
+const NANO_MIN=3.5;
+function plusPct(m,id){return m==='ecc'&&ECC_30.ids.includes(id)&&localISO()>=ECC_30.from?0.30:(NANO_PLUS_PCT[m]||0);}
+function invCap(k){return Math.max(0,Math.floor((k||0)-NANO_MIN+1e-9));} // the end of the rep never goes under the Nano's 3.5 kg
+function autoPlus(k,m,id){if(m==='inv')return -Math.min(invCap(k),Math.max(1,Math.round((k||0)*-NANO_PLUS_PCT.inv)))||0;return Math.max(1,Math.round((k||0)*plusPct(m,id)));}
+function plusFit(p,k,m){return m==='inv'?(Math.max(Math.min(p||0,0),-invCap(k))||0):Math.max(0,p||0);} // your own number, kept inside the Nano's limits
+function plusTxt(p,sp){return p?(sp||'')+(p<0?'−':'+')+fmtDisp(Math.abs(p)):'';}
+// returns {v, man}: a second weight you set yourself is kept; otherwise it follows the main weight
 function plusFor(ex,si){const set=ex.sets[si];const K=set.v;if(!EX[ex.exId].nano||modeOf(K)==='std')return{v:0,man:false};
   const prev=ex.sets.slice(0,si).reverse().find(x=>x.v===K&&x.plus!=null);
   const last=prev||lastWork(K).filter(x=>x.plus!=null).pop();
   return last&&last.plusMan?{v:last.plus,man:true}:{v:null,man:false};}
-function adjPlus(d){const i=PLUS_KG.indexOf(Math.round(S.currentPlus||0));S.currentPlus=PLUS_KG[Math.max(0,Math.min(PLUS_KG.length-1,(i<0?0:i)+d))];S.plusMan=true;updatePlus();}
+function plusAt(ex,si,k){const m=modeOf(ex.sets[si].v);if(m==='std')return 0;const pf=plusFor(ex,si);return pf.man?plusFit(pf.v,k,m):autoPlus(k,m,ex.exId);}
+function plusNow(){const ex=S.exercises[S.modal.ei];const m=modeOf(ex.sets[S.modal.si].v);return m==='std'?0:S.plusMan?plusFit(S.currentPlus,S.currentKg,m):autoPlus(S.currentKg,m,ex.exId);}
+function adjPlus(d){const ex=S.exercises[S.modal.ei];S.currentPlus=plusFit(Math.max(-60,Math.min(60,Math.round(plusNow())+d)),S.currentKg,modeOf(ex.sets[S.modal.si].v));S.plusMan=true;updatePlus();}
 function updatePlus(){const v=document.getElementById('plus-v');if(!v)return;const ex=S.exercises[S.modal.ei];const m=modeOf(ex.sets[S.modal.si].v);
-  if(!S.plusMan)S.currentPlus=autoPlus(S.currentKg,m);const p=S.currentPlus||0,k=S.currentKg;
-  v.textContent='+'+fmtDisp(p);document.getElementById('plus-t').innerHTML=m==='chain'?`CHAIN +kg${S.plusMan?'':' (auto)'} · starts ${fmtDisp(k)}, ends <b>${fmtDisp(r2(k+p))} kg</b>`:`ECCENTRIC +kg${S.plusMan?'':' (auto)'} · lift ${fmtDisp(k)}, lower <b>${fmtDisp(r2(k+p))} kg</b>`;}
+  const p=plusNow(),k=S.currentKg;if(!S.plusMan)S.currentPlus=p;const e=fmtDisp(r2(k+p));
+  v.textContent=p?plusTxt(p):m==='inv'?'−0':'+0';document.getElementById('plus-t').innerHTML=(m==='ecc'?'ECCENTRIC +kg':m==='inv'?'INVERSE −kg':'CHAIN +kg')+(S.plusMan?' (yours)':' (auto)')+' · '+(m==='ecc'?`lift ${fmtDisp(k)}, lower <b>${e} kg</b>`:`starts ${fmtDisp(k)}, ends <b>${e} kg</b>`);
+  document.getElementById('plus-dial').innerHTML=dialHtml(m,k,p);}
+// v6.3: the Nano keeps whatever second weight was set last, so the app always spells out what to set
+function dialHtml(m,k,p,id){const l=(NANO_MODES.find(x=>x.k===m)||{}).l;return `SET ON THE NANO: <b>${l}${k==null?'':' '+fmtDisp(k)+plusTxt(p,' ')}</b>${k==null&&m!=='std'?` · second weight ${m==='inv'?'−':'+'}${Math.round(Math.abs(plusPct(m,id))*100)}%`:''}`;}
+function dialFor(ex,si){if(!ex||si<0||!(EX[ex.exId]||{}).nano||SET.simple)return '';const m=modeOf(ex.sets[si].v);const sg=suggestFor(ex,si);
+  return `<div class="nh1 dial">${dialHtml(m,sg?sg.v:null,sg?plusAt(ex,si,sg.v):0,ex.exId)}</div>`;}
 function setSetMode(m){ // v6.0
   const {ei,si}=S.modal;const ex=S.exercises[ei];const set=ex.sets[si];const v=withMode(set.v,m);if(!ex.fam||!EX[v])return;
-  set.v=v;saveActive();openModal(ei,si);
+  set.v=v;if(set.plus!=null){delete set.plusMan;if(m==='std')delete set.plus;else set.plus=autoPlus(sIn(set),m,ex.exId);} // a logged set never keeps the old mode's second weight
+  saveActive();openModal(ei,si);
 }
 function applySuggestion(){if(S.modal.sg){S.currentKg=S.modal.sg.v;updateKgDisplay();}}
 function renderDbGrid(){
@@ -3502,8 +3621,9 @@ function logSet(){
   if(!isWU&&eq.type!=='none'&&S.currentRpe===null&&!SET.simple){document.getElementById('modal-set').textContent='SELECT RPE FIRST ↓';return;}
   if(!isWU&&S.currentReps<=0){document.getElementById('modal-set').textContent=SET.simple?'回数を入れてください ↑':'SET REPS FIRST ↑';return;}
   if(S.previewing)startLive();
+  if(isWU&&!SET.simple&&ladderOf(ex,set)){const l=ladderOf(ex,set);if(!l.some(x=>x.ok))l.forEach(x=>x.ok=true);set.ladder=l;S.currentKg=Math.max(...l.filter(x=>x.ok).map(x=>x.v));} // v6.2: heaviest ticked step
   if(eq.type!=='none'){set.in=S.currentKg;set.total=toTotal(eq,S.currentKg);}
-  if(EX[ex.exId].nano&&!isWU&&modeOf(set.v)!=='std'){set.plus=S.currentPlus||0;if(S.plusMan)set.plusMan=true;else delete set.plusMan;}else{delete set.plus;delete set.plusMan;} // v6.1: + kg on the Nano's chain / eccentric dial
+  if(EX[ex.exId].nano&&!isWU&&modeOf(set.v)!=='std'){set.plus=plusNow();if(S.plusMan)set.plusMan=true;else delete set.plusMan;}else{delete set.plus;delete set.plusMan;} // v6.1: + kg on the Nano's chain / eccentric dial
   set.reps=isWU?null:S.currentReps;set.rpe=isWU||eq.type==='none'?null:S.currentRpe;set.at=Date.now();set.eq=ex.eqKey;
   if(!isWU&&S.modal.sg&&S.modal.sg.v!=null)set.sg=S.modal.sg.v; // v5.8: what the app suggested (lighter-than-last check)
   if(ex.fam&&set.v){ex.sets.forEach((x,i)=>{if(i>si&&!isLogged(eq,x))x.v=set.v;});const m=lsJSON('gym_varlast',{});m[ex.exId]=set.v;ls('gym_varlast',JSON.stringify(m));} // v5.4: later sets carry this set's variant
@@ -3523,7 +3643,7 @@ function showRest(ex,set,presetOverride){
   document.getElementById('rest-title').textContent=sessionLabel(S.day);
   document.getElementById('rest-sub').textContent=fmtShort(new Date()).toUpperCase();
   document.getElementById('rest-ex').textContent=ex.currentName.toUpperCase();
-  const wt=eq.type==='none'?'':fmtDisp(set.in)+(set.plus?' +'+fmtDisp(set.plus):'')+unitLbl(eq)+(eq.type==='sleeve'?' ('+fmtDisp(set.total)+'kg)':'')+' · ';
+  const wt=eq.type==='none'?'':fmtDisp(set.in)+plusTxt(set.plus,' ')+unitLbl(eq)+(eq.type==='sleeve'?' ('+fmtDisp(set.total)+'kg)':'')+' · ';
   const e1=ex.lift&&set.kind!=='wu'?' · e1RM '+fmtE1(e1rmOf(set.total,set.reps,adjRpe(ex.lift,set.rpe)))+(rpeAdj(ex.lift)?' (RPE offset applied)':''):'';
   document.getElementById('rest-logged').textContent=isWU?'warm-up done'+(eq.type==='none'?'':' · '+wt.replace(/ · $/,''))+' · → S1':'logged · '+wt+'×'+set.reps+(set.rpe?' @ RPE '+set.rpe:'')+e1;
   const preset=presetOverride||restForTier(ex);
@@ -3672,7 +3792,7 @@ function endSession(){
     if(!S.history[key])S.history[key]=[];
     S.history[key].push({date:new Date(S.sessionStart).toISOString(),day:iso,session:S.day,week:S.week,block:S.wk?S.wk.block:null,
       slot:ex.slot||null,tier:ex.tier||null,loc:S.sessLoc,eq:ex.eqKey,name:ex.currentName,fam:ex.famOf||undefined,
-      sets:logged.map(s=>({kind:s.kind,wu:s.kind==='wu',in:s.in,total:s.total,kg:s.in,plus:s.plus,plusMan:s.plusMan||undefined,reps:s.reps,rpe:s.rpe,pause:s.pause||undefined,at:s.at||undefined})),
+      sets:logged.map(s=>({kind:s.kind,wu:s.kind==='wu',in:s.in,total:s.total,kg:s.in,plus:s.plus,plusMan:s.plusMan||undefined,ladder:s.ladder||undefined,reps:s.reps,rpe:s.rpe,pause:s.pause||undefined,at:s.at||undefined})),
       acc:ex.accOn,rotStage:ex.rotStage});
     if(S.history[key].length>HIST_CAP)S.history[key].shift();
   });
@@ -3780,13 +3900,16 @@ function renderDone(){
 function checkinKey(){return sessionIso()+'|'+S.day;}
 function checkinGet(){return Object.assign({enjoy:null,joint:null},lsJSON('gym_checkins',{})[checkinKey()]||{});}
 function setCheckin(k,v){S.checkin=Object.assign(checkinGet(),{[k]:v});const m=lsJSON('gym_checkins',{});m[checkinKey()]=S.checkin;ls('gym_checkins',JSON.stringify(m));renderCheckin();}
+const SORE=['L shoulder','R shoulder','L wrist','R wrist','L elbow','R elbow','lower back','hip','knee']; // v6.2
+function toggleSore(x){const a=(checkinGet().sore||[]).slice();const i=a.indexOf(x);i<0?a.push(x):a.splice(i,1);setCheckin('sore',a);}
 function renderCheckin(){
   const el=document.getElementById('done-checkin');if(!el)return;
   if(SET.simple||isLegacyKey(S.day)){el.innerHTML='';return;}
   const c=S.checkin||{};
   const btns=(k,vals)=>vals.map(v=>`<button class="ci-b${c[k]===v?' ci-on':''}" onclick="setCheckin('${k}',${v})">${v}</button>`).join('');
   el.innerHTML=`<div class="checkin"><div class="ci-row"><div class="ci-lbl">ENJOYED IT? <span>1 = no · 5 = loved it</span></div><div class="ci-btns">${btns('enjoy',[1,2,3,4,5])}</div></div>
-    <div class="ci-row"><div class="ci-lbl">WORST JOINT <span>0 = nothing · 10 = stop (wrist, elbow, shoulder…)</span></div><div class="ci-btns ci-11">${btns('joint',[0,1,2,3,4,5,6,7,8,9,10])}</div></div></div>`;
+    <div class="ci-row"><div class="ci-lbl">WORST JOINT <span>0 = nothing · 10 = stop (wrist, elbow, shoulder…)</span></div><div class="ci-btns ci-11">${btns('joint',[0,1,2,3,4,5,6,7,8,9,10])}</div></div>
+    <div class="ci-row"><div class="ci-lbl">ANYTHING SORE OR TWEAKED? <span>even 0.5 counts · tap where</span></div><div class="ci-where">${SORE.map(x=>`<button class="${(c.sore||[]).includes(x)?'on':''}" onclick="toggleSore('${x}')">${x}</button>`).join('')}</div></div></div>`;
 }
 function leaveDone(){
   const go=()=>{S.day=null;S.exercises=[];goHome();};
@@ -3861,8 +3984,8 @@ function buildNotionPayload(){
   const bw=parseFloat(document.getElementById('done-bw').value);
   const lines=[];
   if(S.wk)lines.push(`${PROGRAM.name} · Week ${S.wk.w} of ${PROGRAM.weeks} · ${blockLabel(S.wk.block)} · ${S.wk.ph} · ${st.location}`);
-  const ci=S.checkin||{};if(ci.enjoy!=null||ci.joint!=null)lines.push(`Check-in: enjoyment ${ci.enjoy??'—'}/5 · worst joint ${ci.joint??'—'}/10`);
-  if(S.warmupType)lines.push(`Warmup: ${S.warmupType} ${mmss(S.warmupElapsed||0)}`);
+  const ci=S.checkin||{};if(ci.enjoy!=null||ci.joint!=null)lines.push(`Check-in: enjoyment ${ci.enjoy??'—'}/5 · worst joint ${ci.joint??'—'}/10`);if(ci.sore&&ci.sore.length)lines.push('Sore: '+ci.sore.join(', '));
+  if(S.warmupType)lines.push(S.warmupType==='SKIPPED'?'Warmup: skipped':`Warmup: ${S.warmupType} ${mmss(S.warmupElapsed||0)}${nwText()}`);
   if(notes)lines.push('',notes);
   lines.push('');
   const rows=[['Slot','Exercise','Variant','Set','Logged','Total kg','Reps','RPE','Time','Rest']];
@@ -3878,10 +4001,10 @@ function buildNotionPayload(){
     if(ex.skipped)return;const eq=exEq(ex);const logged=ex.sets.map((s,si)=>[s,si]).filter(([s])=>isLogged(eq,s));if(!logged.length)return;
     const slotLbl=ex.legacy?(ex.slotName||''):`${ex.tier} ${ex.slotName}`;
     const parts=logged.map(([s,si])=>{
-      const w=eq.type==='none'?'':fmtDisp(s.in)+(s.plus?'+'+fmtDisp(s.plus):'')+unitLbl(eq)+(eq.type==='sleeve'?` (${fmtDisp(s.total)}kg)`:'');
-      rows.push([slotLbl,ex.currentName,ex.fam&&s.v?varLabel(s.v).toLowerCase():'',setLabel(ex,si),eq.type==='none'?'—':fmtDisp(s.in)+(s.plus?' +'+fmtDisp(s.plus):'')+unitLbl(eq),s.total!=null&&eq.type!=='bw'&&eq.type!=='landmine'?fmtDisp(eq.type==='db'?s.in:s.total):'',s.reps!=null?String(s.reps)+(s.unit==='sec'?'s':''):'',s.rpe!=null?String(s.rpe):'',s.at?fmtTime(new Date(s.at)):'',restOf.get(s)!=null?mmssShort(restOf.get(s)):'']);
+      const w=eq.type==='none'?'':fmtDisp(s.in)+plusTxt(s.plus)+unitLbl(eq)+(eq.type==='sleeve'?` (${fmtDisp(s.total)}kg)`:'');
+      rows.push([slotLbl,ex.currentName,ex.fam&&s.v?varLabel(s.v).toLowerCase():'',setLabel(ex,si),eq.type==='none'?'—':fmtDisp(s.in)+plusTxt(s.plus,' ')+unitLbl(eq),s.total!=null&&eq.type!=='bw'&&eq.type!=='landmine'?fmtDisp(eq.type==='db'?s.in:s.total):'',s.reps!=null?String(s.reps)+(s.unit==='sec'?'s':''):'',s.rpe!=null?String(s.rpe):'',s.at?fmtTime(new Date(s.at)):'',restOf.get(s)!=null?mmssShort(restOf.get(s)):'']);
       const vv=ex.fam&&s.v?` [${varLabel(s.v).toLowerCase()}]`:'';
-      return s.kind==='wu'?`WU ${w}${vv}`:`${setLabel(ex,si)} ${w}×${s.reps}${s.rpe!=null?'@'+s.rpe:''}${vv}`;
+      return s.kind==='wu'?(s.ladder?`WU ${ladderText(ex,s)}`:`WU ${w}${vv}`):`${setLabel(ex,si)} ${w}×${s.reps}${s.rpe!=null?'@'+s.rpe:''}${vv}`;
     });
     const extra=[Object.entries(ex.accOn||{}).filter(([,v])=>v).map(([k])=>k).join(', '),ex.rotStage?'RO-T8 setting '+ex.rotStage:''].filter(Boolean).join(' · ');
     lines.push(`${ex.currentName}: ${parts.join(' · ')}${extra?' · '+extra:''}`);
@@ -3975,7 +4098,7 @@ function buildHistList(){
   const main=['bench_bd','ssb_pause_w','ssb_w','ssb_flat'];main.forEach(n=>seen.add(n));groups.push(['PRIORITY LIFTS',main]);
   Object.keys(TPL()).forEach(k=>{
     const ids=[];TPL()[k].slots.forEach(s=>s.picks.forEach(id=>{const F=EX[id]&&EX[id].fam; // v6.0: a family lists the variants (and Nano modes) with history
-      const add=F?F.flatMap(v=>[v,v+'~ecc',v+'~chain']).filter(v=>(S.history[v]||[]).length):[id];
+      const add=F?F.flatMap(v=>[v,v+'~ecc',v+'~chain',v+'~inv']).filter(v=>(S.history[v]||[]).length):[id];
       (add.length?add:[id]).forEach(x=>{if(!seen.has(x)){seen.add(x);ids.push(x);}});}));
     groups.push([`${isT()?tmplLabel(k):k+' · '+TPL()[k].title.toUpperCase()}`,ids]);
   });
@@ -4236,7 +4359,7 @@ function connectNotion(){
 }
 function skipSetup(){S.notionKey='';S.notionDb='';goHome();}
 function setupSwipeGestures(){
-  const MAP={'screen-nguide':closeNanoGuide,'screen-modal':closeModal,'screen-rest':skipRest,'screen-warmup-timer':stopWarmup,'screen-history':()=>{if(S.day&&!S.ended)goBackToSession();},'screen-settings':goHome};
+  const MAP={'screen-nguide':closeNanoGuide,'screen-modal':closeModal,'screen-rest':skipRest,'screen-warmup-timer':stopWarmup,'screen-nwarm':()=>{show('session');renderSession();},'screen-history':()=>{if(S.day&&!S.ended)goBackToSession();},'screen-settings':goHome};
   let x0=0,y0=0;
   document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
   document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=Math.abs(e.changedTouches[0].clientY-y0);
@@ -4270,7 +4393,7 @@ function init(){
   const rc=lsJSON('gym_rides',null);if(rc){S.rides=rc.rides;S.ridesAt=rc.at;}
   if(PROFILE==='V'){fixBench0921();fixOffsetV52();fixBenchTest1023();fixV54();fixV56();seedDurations();}
   migrateBars0928();
-  if(PROFILE==='V'){fixV60();fixV61();}
+  if(PROFILE==='V'){fixV60();fixV61();fixV63();}
   ls('gym_v4_ok','1');saveData();
   setupSwipeGestures();initA2HSBanner();localiseNav();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tickSession();if(document.getElementById('screen-rest').classList.contains('active'))tickRest();}});

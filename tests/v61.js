@@ -62,7 +62,8 @@ const D17 = { history: { 'nano_push_atlas~chain': [{ date: '2026-12-17T08:40:00.
   r = await p.evaluate(() => { const v = k => { beginSession(k); const o = Object.fromEntries(S.exercises.filter(e => EX[e.exId].nano).map(e => [e.exId, e.sets.find(s => s.kind !== 'wu').v])); S.ended = true; S.day = null; return o; }; return Object.assign(v('NANO'), v('WED'), v('SAT'), v('MON')); });
   ok(r.nfam_spress === 'nano_spress_kaz~chain' && r.nfam_push === 'nano_push_ergo~chain', 'chain: standing press, pushdown', r);
   ok(r.nfam_pd === 'nano_pd_rbar~ecc' && r.nfam_ohe === 'nano_ohe_strap~ecc' && r.nfam_lcurl === 'nano_lcurl_cuff~ecc', 'eccentric: pulldown, overhead extension, leg curl', r);
-  ok(['nfam_hr', 'nfam_rear', 'nfam_curl', 'nfam_row1', 'nfam_lat', 'nfam_sap', 'nfam_latlow'].every(k => r[k] && !r[k].includes('~')), 'standard: rows, rear delts, curl, laterals, straight-arm pulldown', r);
+  ok(['nfam_curl', 'nfam_lat', 'nfam_sap', 'nfam_latlow'].every(k => r[k] && !r[k].includes('~')), 'standard: curl, laterals, straight-arm pulldown', r);
+  ok(['nfam_hr', 'nfam_rear', 'nfam_row1'].every(k => /~inv$/.test(r[k])), 'inverse (v6.3): rows, rear delts', r);
   r = await p.evaluate(() => { beginSession('NANO'); startLive(); __open('nfam_hr'); setSetMode('chain'); __log(30, 10, 7); __open('nfam_push'); setSetVar('nano_push_rope'); setSetMode('std'); __log(20, 12, 8); endSession(); localStorage.removeItem('gym_active'); return 1; });
   await p.clock.setFixedTime(new Date(THU14));
   r = await p.evaluate(() => { beginSession('NANO'); const g = id => __ex(id).sets.find(s => s.kind !== 'wu').v; return [g('nfam_hr'), g('nfam_push')]; });
@@ -99,6 +100,6 @@ const D17 = { history: { 'nano_push_atlas~chain': [{ date: '2026-12-17T08:40:00.
   ok(r.ok1 && r.id === 'bd_squat' && r.h && r.before === r.after, 'BD back squat is a Saturday option with its own history; SSB e1RM unchanged', r);
   ok(await p.evaluate(() => muscleOf('nfam_spress') === 'Incline press' && muscleOf('nano_spress_kaz~chain') === 'Incline press'), 'standing press counts as incline press in the weekly review');
   ok(!p._errs.length, 'no errors', p._errs); await p.close();
-  ok(/APP_VERSION='6\.1'/.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')), 'version 6.1');
+  ok(/APP_VERSION='6\.[1-9]'/.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')), 'version 6.1 or later');
   await b.close(); server.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

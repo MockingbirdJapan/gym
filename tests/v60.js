@@ -81,7 +81,7 @@ const THU17 = '2026-12-17T15:00:00+09:00', MON21 = '2026-12-21T15:00:00+09:00', 
 
   console.log('Hints, guide, bar check');
   p = await page(b, THU07, {});
-  r = await p.evaluate(() => { SET.nanoHoles.high = '24'; beginSession('NANO'); startLive(); renderSession(); const c = [...document.querySelectorAll('.nh1')].map(e => e.textContent); __open('nfam_pd'); const m = document.getElementById('modal-hint').textContent; closeModal(); return { c, m }; });
+  r = await p.evaluate(() => { SET.nanoHoles.high = '24'; beginSession('NANO'); startLive(); renderSession(); const c = [...document.querySelectorAll('.nh1:not(.dial)')].map(e => e.textContent); __open('nfam_pd'); const m = document.getElementById('modal-hint').textContent; closeModal(); return { c, m }; });
   ok(r.c.length === 6 && r.c[0] === 'NANO → HIP · KAZ' && !r.c.some(x => /knob|60 kg|40 kg/.test(x)), 'v6.1: one line per card, no warnings', r.c);
   ok(r.c[1] === 'NANO → HIGH (hole 24) · RO-T8 · SHORT BAR' && r.c[2] === 'NANO STAYS HIGH (hole 24) · ERGO HANDLES' && /NANO → SHOULDER/.test(r.c[3]) && /NANO → LOW/.test(r.c[5]), 'move / stay and your own hole number', r.c);
   ok(r.m === 'NANO → HIGH (hole 24) · RO-T8 · SHORT BAR', 'set window shows position + attachment', r.m);

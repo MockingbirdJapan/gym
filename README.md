@@ -28,11 +28,15 @@ node tests/v591.js
 node tests/v592.js
 node tests/v60.js
 node tests/v61.js
+node tests/v62.js
+node tests/v63.js
 ```
 
 `CHROME=/path/to/chrome` uses an installed browser instead of Playwright's download. Each file serves `index.html` locally, fakes the clock (Asia/Tokyo) and the Notion proxy, and checks behaviour, not pixels. All checks must pass.
 
-- `tests/v61.js` (25 checks): the 17 Dec history move, default modes, remembered attachment + mode, automatic / your own +kg, Nano-day pairs, BD back squat on Saturday.
+- `tests/v63.js` (32 checks): inverse chains (automatic / own second weight, 3.5 kg floor, history per mode), the SET ON THE NANO line, first set in a new mode, eccentric +30% from 4 Jan, the one-time default change.
+- `tests/v62.js` (36 checks): the Nano / functional-trainer warm-up, the warm-up ladder, the sore-spot check-in, what reaches Notion, warm-ups never moving e1RM / PRs / volume, resuming a v6.1 session, T unchanged.
+- `tests/v61.js` (26 checks): the 17 Dec history move, default modes, remembered attachment + mode, automatic / your own +kg, Nano-day pairs, BD back squat on Saturday.
 - `tests/v60.js` (43 checks): the one-time repair, the Nano week, Nano day / warehouse day, position hints, guide, bar check, attachments and modes, the 0.5 → 1 kg step, tested SSB singles, Settings.
 - `tests/v54.js` (147 checks): program integrity, the winter schedule, calibration, dead hangs, bar weights and totals, snapping and plate-stripping back-offs, week layouts, ride cards, the effort nudge, light-squat stop, rest by tier, the Notion table, the bench-e1RM fix, v5.3 warm-ups, the → S1 timer and the any-day bench test, the v5.4 week and blocks, the checkpoint, warehouse closure, Gym Nano off/installed, per-set variants, the DB ceiling, milestones, the weekly review, the check-in, and T's profile.
 - `tests/v55.js` (25 checks): history baseline that skips reduced weeks, the missing-set fallback, the PR hold-off, template smoke test.
@@ -43,6 +47,20 @@ node tests/v61.js
 - `tests/v56.js` (54 checks): Monday row default, e1RM rules and the one-time repair, A3 RPE 8–9 and the effort nudge, the Thursday rebalance, rest defaults, the Notion outbox, milestone visibility.
 
 ## Changelog
+
+### v6.3 (21 Dec 2026)
+- **Inverse chains** (`~inv`), a fourth Nano mode: heaviest with the cable in, lighter as you pull. The second weight is negative (`plus: -13` = "33 −13"). Automatic −40% of the main weight, whole kg, never ending under 3.5 kg; your own number is kept and shrinks only if the weight gets too light for it. Own history per attachment.
+- **Default mode inverse** for the one-arm row, high row and one-arm rear-delt fly. `fixV63` switches them once and keeps the attachment (backup in `gym_fix_v63`); after that your last choice is remembered.
+- **SET ON THE NANO line** on the card, in the set window and on the rest screen, e.g. "INVERSE 33 −13". The Nano keeps the last second weight that was set, so the app spells it out each time.
+- **First time in a mode:** inverse starts about 10% over your best weight in the other modes. Fixed: the ramp for set 1 was missing in this case (a comment swallowed a line in v6.1).
+- **Eccentric +30%** for overhead extension and leg curl from 4 Jan 2027 (`ECC_30`).
+- Changing the mode of a logged set resets its second weight. Guide: modes section rewritten.
+
+### v6.2 (21 Dec 2026)
+- **One warm-up, every day:** a WARM-UP button opens four moves at one height with one handle (Nano → HIP, D-handle, standard): squat-to-row 10, half-kneeling external rotation 12, diagonal raise 8, reaching press 10, each side. Saturday swaps the press for a Pallof press 8. Tick boxes, clock, weights remembered (`gym_nwarm`), "+12 more on the left" switch, "skip it today". Warehouse days: the same moves on the functional trainer with their own weights. KICKR SPIN, BANDS, BIKE and CYCLE removed. List: `NWARM`.
+- **Warm-up ladder:** the WU square opens a list with weight, reps, total and plates per step. Tick each one, or one tap for all. Unticked = saved as skipped (`ladder` on the WU set). The square shows 3/4.
+- **Check-in:** "anything sore or tweaked?" with body parts.
+- Notion notes carry the warm-up, the ladder and sore spots. None of it counts toward volume, set counts, PRs or e1RM. T's profile is unchanged.
 
 ### v6.1 (19 Dec 2026)
 - **One-line Nano hints:** "NANO → HIGH · RO-T8 · SHORT BAR" or "NANO STAYS HIGH · …" on the card, set window and rest screen. No drawings, cues or mount warnings (one-pin tape test passed at 60 kg, 19 Dec). The guide keeps the details.

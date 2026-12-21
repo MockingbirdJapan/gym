@@ -440,7 +440,7 @@ const seedCal = (obj) => `localStorage.setItem('gym_calib', JSON.stringify(${JSO
   ok(sat.sq && sat.sq.first && sat.sq.steps.length === 4 && sat.sq.steps[0].bar && sat.sq.steps[3].r === 1 && sat.sq.single, 'first lift (SSB priority lift): bar×8 → 50%×5 → 70%×3 → 85%×1 (' + sat.txt + ')');
   ok(sat.pb && !sat.pb.first && sat.pb.steps.length === 2 && sat.pb.steps[0].r === 5 && sat.pb.steps[1].r === 2, 'later lift (paused bench): 60%×5 → 80%×2');
   ok(sat.rdl && sat.rdl.steps.length === 2, 'trap bar RDL gets a 2-step ladder (it had none before)');
-  ok(/per sleeve/.test(sat.txt) && /S1 timer/.test(sat.txt), 'ladder text has reps, units and the S1 hint');
+  ok(/per sleeve/.test(sat.txt) && /tap WU to tick/.test(sat.txt), 'ladder text has reps, units and the tick hint');
   ok(sat.wuRest === 150 && sat.restScreen && /warm-up done/.test(sat.wuTxt), 'warm-up chip starts the → S1 timer at 2:30 after an 85% single (' + sat.wuRest + ')');
   ok(sat.sqvRest === 180, 'Saturday SSB top set rests like a priority lift, 3:00 (' + sat.sqvRest + ')');
   ok(sat.ladders0 === 3 && sat.ladders1 === 2, 'ladder stays until set 1 is logged, then hides (' + sat.ladders0 + ' → ' + sat.ladders1 + ')');
